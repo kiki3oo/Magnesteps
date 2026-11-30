@@ -114,7 +114,9 @@ function forwardToSanadokom($order, $url, $secret) {
         'source' => $order['utmSource'] ?? 'MagneSteps Landing Page',
         'utmSource' => $order['utmSource'] ?? null,
         'utmCampaign' => $order['utmCampaign'] ?? null,
-        'adSet' => $order['adSet'] ?? null
+        'adSet' => $order['adSet'] ?? null,
+        'utmContent' => $order['utmContent'] ?? null,
+        'utmTerm' => $order['utmTerm'] ?? null
     ], JSON_UNESCAPED_UNICODE);
     try {
         $ch = curl_init($url);
@@ -222,6 +224,8 @@ if ($method === 'POST') {
         'utmSource' => cleanText($input['utmSource'] ?? '', 100) ?: 'Landing Page',
         'utmCampaign' => cleanText($input['utmCampaign'] ?? '', 100) ?: null,
         'adSet' => cleanText($input['adSet'] ?? '', 100) ?: null,
+        'utmContent' => cleanText($input['utmContent'] ?? '', 100) ?: null,
+        'utmTerm' => cleanText($input['utmTerm'] ?? '', 100) ?: null,
         'date' => $now->format('d/m/Y'),
         'time' => $now->format('H:i'),
         'timestamp' => gmdate('c'),
