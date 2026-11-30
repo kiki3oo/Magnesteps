@@ -272,6 +272,8 @@ function buildPublicOrder(input, ip, userAgent) {
       utmSource: cleanText(input.utmSource, 100) || 'Landing Page',
       utmCampaign: cleanText(input.utmCampaign, 100) || null,
       adSet: cleanText(input.adSet, 100) || null,
+      utmContent: cleanText(input.utmContent, 100) || null,
+      utmTerm: cleanText(input.utmTerm, 100) || null,
       deviceId: /^[A-Za-z0-9-]{8,64}$/.test(String(input.deviceId || '')) ? String(input.deviceId) : null,
       // Meta: shared event ID (browser pixel <-> Sanadokom CAPI) + click/browser IDs for matching
       eventId: /^lead_\d{10,16}_[a-z0-9]{1,12}$/.test(String(input.eventId || '')) ? String(input.eventId) : null,
@@ -319,6 +321,8 @@ function forwardToSanadokom(order) {
       utmSource: order.utmSource || null,
       utmCampaign: order.utmCampaign || null,
       adSet: order.adSet || null,
+      utmContent: order.utmContent || null,
+      utmTerm: order.utmTerm || null,
       // Meta Conversions API (Lead dedup with the browser pixel + matching)
       eventId: order.eventId || null,
       fbc: order.fbc || null,

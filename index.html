@@ -1817,6 +1817,9 @@
       const utmSource = urlParams.get('utm_source') || urlParams.get('source');
       const utmCampaign = urlParams.get('utm_campaign') || urlParams.get('campaign');
       const adSet = urlParams.get('adset') || urlParams.get('ad_set') || urlParams.get('adgroup');
+      // Meta: utm_content={{ad.id}} et utm_term={{adset.id}} -> Sanadokom relie la commande a l'ad exacte
+      const utmContent = urlParams.get('utm_content') || urlParams.get('ad_id');
+      const utmTerm = urlParams.get('utm_term') || urlParams.get('adset_id');
 
       // Meta deduplication: ONE event ID, shared by the browser pixel (Lead) and Sanadokom (server Lead)
       const eventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
@@ -1837,6 +1840,8 @@
         utmSource: utmSource || "Landing Page",
         utmCampaign: utmCampaign || null,
         adSet: adSet || null,
+        utmContent: utmContent || null,
+        utmTerm: utmTerm || null,
         deviceId: getDeviceId(),
         eventId: eventId,
         fbc: fbc,
