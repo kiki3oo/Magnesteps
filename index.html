@@ -15,6 +15,7 @@
     fbq('track', 'PageView');
   </script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2657670258031279&ev=PageView&noscript=1" alt=""></noscript>
+  <script>window.MAGNE_PROMO = null;</script>
   <title>MagneSteps™ - فرشات القدمين بنقاط التدليك | راحة فكل خطوة</title>
   <link rel="icon" type="image/png" href="favicon.png">
   
@@ -33,6 +34,17 @@
   </noscript>
 
   <style>
+    /* ===== Black Friday ===== */
+    .bf-bar { display:block; background:#000; color:#fff; text-align:center; padding:8px 12px; font-size:13px; line-height:1.5; border-bottom:2px solid #f59e0b; position:relative; z-index:60; }
+    .bf-bar b.bf-gold, .bf-gold { background:linear-gradient(90deg,#fde68a,#f59e0b,#fde68a); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:900; }
+    .bf-chip { display:inline-block; background:#f59e0b; color:#000; font-weight:900; font-size:11px; padding:1px 8px; border-radius:999px; margin:0 4px; letter-spacing:.5px; }
+    .bf-timer { display:inline-block; font-family:ui-monospace,Menlo,monospace; font-weight:900; color:#fbbf24; background:rgba(245,158,11,.12); border:1px solid rgba(245,158,11,.45); border-radius:8px; padding:1px 8px; margin-inline-start:4px; white-space:nowrap; }
+    .bf-timer bdi { direction:ltr; unicode-bidi:isolate; }
+    .bf-tag { position:absolute; top:-12px; right:16px; background:#000; color:#fbbf24; border:1px solid #f59e0b; font-size:10px; font-weight:900; padding:2px 10px; border-radius:999px; letter-spacing:.5px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+    .bf-per { display:inline-block; margin-top:4px; font-size:11px; font-weight:800; color:#065f46; background:#d1fae5; border-radius:6px; padding:1px 6px; }
+    .bf-row { margin-top:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; border-radius:12px; padding:8px 12px; background:rgba(0,0,0,.45); border:1px solid rgba(245,158,11,.45); }
+    @keyframes bfPulse { 0%,100%{ box-shadow:0 0 0 0 rgba(245,158,11,.55);} 50%{ box-shadow:0 0 0 6px rgba(245,158,11,0);} }
+    .bf-pulse { animation:bfPulse 2s infinite; }
     body {
       font-family: 'Cairo', 'Tajawal', sans-serif;
     }
@@ -64,7 +76,7 @@
       </div>
       <div class="hidden sm:flex items-center space-x-3 space-x-reverse font-tajawal text-brand-400">
         <i class="fa-solid fa-clock text-amber-400"></i>
-        <span>عرض خاص اليوم: <span id="headerTimer" class="font-mono font-black text-amber-400">00:14:32</span></span>
+        <span><span id="headerTimerLabel">عرض خاص اليوم:</span> <span id="headerTimer" class="font-mono font-black text-amber-400">00:14:32</span></span>
       </div>
     </div>
   </div>
@@ -121,7 +133,7 @@
             
             <!-- Marketing Options Badges (Restored) -->
             <div class="absolute top-3 right-3 bg-gradient-to-r from-amber-500 to-amber-600 text-dark-950 text-xs font-black px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5">
-              <i class="fa-solid fa-fire text-dark-950"></i> تخفيض حتى 40% اليوم
+              <i class="fa-solid fa-fire text-dark-950"></i> <span id="heroBadgeText">تخفيض حتى 40% اليوم</span>
             </div>
 
             <div class="absolute top-3 left-3 bg-emerald-600/95 backdrop-blur-sm text-white text-xs font-black px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5 border border-emerald-400/40">
@@ -239,7 +251,7 @@
                 توفير 100 درهم
               </span>
             </div>
-            <div class="mt-2 flex items-center justify-between gap-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-3 py-2">
+            <div id="heroPairRow" class="mt-2 flex items-center justify-between gap-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-3 py-2">
               <span class="text-[12px] font-bold text-white">🔥 زوجين بـ <span class="text-amber-400 font-black text-base">299 درهم</span> <span class="line-through text-slate-500 text-[11px] font-semibold">499 درهم</span></span>
               <span class="text-[11px] font-black text-amber-400 whitespace-nowrap">توفير 200 درهم</span>
             </div>
@@ -780,17 +792,17 @@
   <section class="py-8 bg-gradient-to-r from-dark-950 via-slate-900 to-dark-950 text-white border-y border-amber-500/30">
     <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-right">
       <div>
-        <span class="text-amber-400 font-black text-xs uppercase tracking-wider block mb-1">
+        <span id="midBannerLabel" class="text-amber-400 font-black text-xs uppercase tracking-wider block mb-1">
           ⏳ عرض استثنائي لليوم فقط
         </span>
-        <h4 class="text-xl md:text-2xl font-black text-white">
+        <h4 id="midBannerTitle" class="text-xl md:text-2xl font-black text-white">
           وفر حتى 300 درهم مع باك العائلة + التوصيل بالمجان حتى لباب الدار
         </h4>
         <p class="text-slate-400 text-xs mt-0.5">الدفع نقدًا عند الاستلام بعد معاينة المنتج والتأكد من الجودة</p>
       </div>
       <a href="#order-form" class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 active:scale-95 text-dark-950 font-black py-3.5 px-8 rounded-xl text-sm shadow-xl flex items-center gap-2 whitespace-nowrap transition">
         <i class="fa-solid fa-cart-arrow-down"></i>
-        <span>اطلب الآن قبل نفاد المخزون</span>
+        <span id="midBannerCta">اطلب الآن قبل نفاد المخزون</span>
       </a>
     </div>
   </section>
@@ -807,7 +819,7 @@
       
       <!-- Section Title & Timer -->
       <div class="text-center mb-10">
-        <span class="inline-block bg-gradient-to-r from-amber-500 to-amber-600 text-dark-950 text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider mb-2 shadow-md">
+        <span id="formOfferBadge" class="inline-block bg-gradient-to-r from-amber-500 to-amber-600 text-dark-950 text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider mb-2 shadow-md">
           ⚡ عرض خاص بالمغرب: ينتهي قريباً والمخزون محدود
         </span>
         <h3 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 drop-shadow-sm">
@@ -839,12 +851,12 @@
                 </div>
               </div>
               <div class="text-left font-cairo">
-                <span class="text-xl font-black text-amber-700">299 <small class="text-xs">درهم</small></span>
-                <span class="block text-[11px] line-through text-slate-400">499 درهم</span>
+                <span class="text-xl font-black text-amber-700"><span id="price-2">299</span> <small class="text-xs">درهم</small></span>
+                <span id="old-2" class="block text-[11px] line-through text-slate-400">499 درهم</span>
               </div>
             </div>
             <div class="mt-2 text-[11px] font-bold text-amber-800 flex items-center justify-between border-t border-amber-200 pt-2">
-              <span>وفر 200 درهم كاملة</span>
+              <span id="save-2">وفر 200 درهم كاملة</span>
               <span class="text-brand-700">🚚 شحن مجاني</span>
             </div>
           </div>
@@ -881,12 +893,12 @@
                 </div>
               </div>
               <div class="text-left font-cairo">
-                <span class="text-xl font-black text-slate-900">399 <small class="text-xs">درهم</small></span>
-                <span class="block text-[11px] line-through text-slate-400">699 درهم</span>
+                <span class="text-xl font-black text-slate-900"><span id="price-3">399</span> <small class="text-xs">درهم</small></span>
+                <span id="old-3" class="block text-[11px] line-through text-slate-400">699 درهم</span>
               </div>
             </div>
             <div class="mt-2 text-[11px] font-bold text-amber-700 flex items-center justify-between border-t border-slate-100 pt-2">
-              <span>وفر 300 درهم كاملة!</span>
+              <span id="save-3">وفر 300 درهم كاملة!</span>
               <span class="text-brand-600">🚚 شحن مجاني</span>
             </div>
           </div>
@@ -1216,7 +1228,7 @@
   <!-- MOBILE STICKY BOTTOM BUY BAR (CONVERSION RATE BOOSTER #1 ON MOBILE) -->
   <div class="fixed bottom-0 inset-x-0 z-40 bg-dark-900/95 backdrop-blur-md border-t border-slate-800 p-3 shadow-2xl flex md:hidden items-center justify-between gap-3">
     <div>
-      <span class="text-[10px] text-slate-400 block leading-tight">الثمن بعد التخفيض:</span>
+      <span id="stickyLabel" class="text-[10px] text-slate-400 block leading-tight">الثمن بعد التخفيض:</span>
       <span class="text-lg font-black text-amber-400 font-cairo" id="stickyPriceText">299 درهم</span>
     </div>
     <a href="#order-form" class="flex-1 bg-gradient-to-r from-amber-500 to-amber-600 active:scale-95 text-dark-950 font-black py-3 px-4 rounded-xl text-center text-sm shadow-lg flex items-center justify-center gap-2">
@@ -1299,7 +1311,7 @@
         });
       });
 
-      startHeaderTimer(14 * 60 + 32);
+      if (PROMO) { applyPromo(); } else { startHeaderTimer(14 * 60 + 32); }
       startFakeSalesPopups();
       setupDeliveryDate();
     });
@@ -1423,11 +1435,16 @@
     });
 
     // Pack Selector
-    let selectedPackData = { count: 2, price: 299, title: "باك 2 أزواج (الأكثر طلباً)" };
+    // ===== Prices & Black Friday promo (config injected by the server) =====
+    const REGULAR_PRICES = { 1: 199, 2: 299, 3: 399 };
+    const PROMO = (window.MAGNE_PROMO && Date.parse(window.MAGNE_PROMO.endsAt) > Date.now()) ? window.MAGNE_PROMO : null;
+    const PRICES = PROMO ? PROMO.prices : REGULAR_PRICES;
 
-    function selectPack(count, price) {
+    let selectedPackData = { count: 2, price: PRICES[2], title: "باك 2 أزواج (الأكثر طلباً)" };
+
+    function selectPack(count) {
       selectedPackData.count = count;
-      selectedPackData.price = price;
+      selectedPackData.price = PRICES[count];
 
       [1, 2, 3].forEach(num => {
         const card = document.getElementById(`packCard-${num}`);
@@ -1452,6 +1469,103 @@
       
       const stickyPrice = document.getElementById("stickyPriceText");
       if (stickyPrice) stickyPrice.textContent = `${selectedPackData.price} درهم`;
+    }
+
+    // ===== Black Friday: real countdown to the server end date, then back to regular prices =====
+    const MA_DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    const MA_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو', 'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر'];
+
+    function bfCountdownText(ms) {
+      if (ms <= 0) return '<bdi>00:00:00</bdi>';
+      const s = Math.floor(ms / 1000);
+      const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+      const pad = n => String(n).padStart(2, '0');
+      const days = d === 0 ? '' : d === 1 ? 'نهار و ' : d === 2 ? 'يومين و ' : d + ' أيام و ';
+      return days + '<bdi>' + pad(h) + ':' + pad(m) + ':' + pad(sec) + '</bdi>';
+    }
+
+    function perPair(price, count) {
+      const v = price / count;
+      return (Math.round(v * 10) / 10 === v || Number.isInteger(v * 2)) ? (v + ' درهم للزوج') : ('أقل من ' + Math.ceil(v) + ' درهم للزوج');
+    }
+
+    function applyPromo() {
+      const end = new Date(PROMO.endsAt);
+      const endLabel = `${MA_DAYS[end.getDay()]} ${end.getDate()} ${MA_MONTHS[end.getMonth()]}`;
+      const reg = PROMO.regular || REGULAR_PRICES;
+      const p = PRICES;
+
+      // Top bar (all screens)
+      const bar = document.createElement('a');
+      bar.href = '#order-form';
+      bar.className = 'bf-bar';
+      bar.innerHTML = `🖤 <b class="bf-gold">BLACK FRIDAY تمدد</b> حتى ${endLabel} • زوجين بـ <b class="bf-gold">${p[2]} درهم</b> • 3 أزواج بـ <b class="bf-gold">${p[3]} درهم</b> <span class="bf-timer bf-countdown"></span>`;
+      document.body.insertBefore(bar, document.body.firstChild);
+
+      // Header timer -> real countdown
+      const hl = document.getElementById('headerTimerLabel');
+      if (hl) hl.textContent = 'Black Friday كيسالي فـ:';
+      const ht = document.getElementById('headerTimer');
+      if (ht) ht.classList.add('bf-countdown');
+
+      // Hero
+      const hb = document.getElementById('heroBadgeText');
+      if (hb) hb.textContent = 'BLACK FRIDAY 🖤';
+      const row = document.getElementById('heroPairRow');
+      if (row) {
+        row.outerHTML = `
+          <div class="bf-row bf-pulse">
+            <span class="text-[12px] font-bold text-white">🖤 زوجين بـ <span class="text-amber-400 font-black text-base">${p[2]} درهم</span> <span class="line-through text-slate-500 text-[11px] font-semibold">${reg[2]} درهم</span></span>
+            <span class="text-[11px] font-black text-amber-400 whitespace-nowrap">توفير ${reg[2] - p[2]} درهم</span>
+          </div>
+          <div class="bf-row">
+            <span class="text-[12px] font-bold text-white">🖤 3 أزواج بـ <span class="text-amber-400 font-black text-base">${p[3]} درهم</span> <span class="line-through text-slate-500 text-[11px] font-semibold">${reg[3]} درهم</span></span>
+            <span class="text-[11px] font-black text-amber-400 whitespace-nowrap">${perPair(p[3], 3)}</span>
+          </div>`;
+      }
+
+      // Mid-page banner
+      const ml = document.getElementById('midBannerLabel');
+      if (ml) ml.innerHTML = `🖤 BLACK FRIDAY: آخر فرصة • كيسالي فـ <span class="bf-timer bf-countdown"></span>`;
+      const mt = document.getElementById('midBannerTitle');
+      if (mt) mt.innerHTML = `3 أزواج بـ <span class="text-amber-400">${p[3]} درهم</span> بلاصة ${reg[3]} (${perPair(p[3], 3)}) + التوصيل بالمجان`;
+      const mc = document.getElementById('midBannerCta');
+      if (mc) mc.textContent = 'استافد قبل ما يسالي العرض';
+
+      // Order form
+      const fb = document.getElementById('formOfferBadge');
+      if (fb) { fb.style.background = '#000'; fb.style.color = '#fbbf24'; fb.style.border = '1px solid #f59e0b'; fb.textContent = `🖤 BLACK FRIDAY: هاد الأثمنة صالحة حتى ${endLabel} على 23:59`; }
+      [2, 3].forEach(n => {
+        const priceEl = document.getElementById('price-' + n);
+        const oldEl = document.getElementById('old-' + n);
+        const saveEl = document.getElementById('save-' + n);
+        if (priceEl) priceEl.textContent = p[n];
+        if (oldEl) oldEl.textContent = reg[n] + ' درهم';
+        if (saveEl) saveEl.innerHTML = `🖤 Black Friday: وفر ${reg[n] - p[n]} درهم <span class="bf-per">${perPair(p[n], n)}</span>`;
+        const card = document.getElementById('packCard-' + n);
+        if (card) {
+          card.style.position = 'relative';
+          const tag = document.createElement('div');
+          tag.className = 'bf-tag';
+          tag.textContent = 'BLACK FRIDAY 🖤';
+          card.appendChild(tag);
+        }
+      });
+
+      // Sticky bar
+      const sl = document.getElementById('stickyLabel');
+      if (sl) sl.textContent = '🖤 ثمن Black Friday:';
+
+      selectPack(selectedPackData.count);
+
+      // Live countdown; at the end, reload -> the server serves the regular prices
+      const tick = () => {
+        const left = end.getTime() - Date.now();
+        document.querySelectorAll('.bf-countdown').forEach(el => { el.innerHTML = bfCountdownText(left); });
+        if (left <= 0) { clearInterval(timer); setTimeout(() => location.reload(), 1500); }
+      };
+      const timer = setInterval(tick, 1000);
+      tick();
     }
 
     // Countdown Timer

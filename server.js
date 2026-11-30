@@ -25,6 +25,27 @@ const PACKS = {
   3: { title: 'باك العائلة (3 أزواج)', price: 399 }
 };
 
+// ================= PROMO (Black Friday) =================
+// Prix promo actifs jusqu'a PROMO_END, puis retour automatique aux prix normaux.
+// PROMO_END vide ou "off" = pas de promo. Format ISO, ex: 2026-12-02T23:59:59Z
+const PROMO = {
+  name: process.env.PROMO_NAME || 'BLACK FRIDAY',
+  end: process.env.PROMO_END === undefined ? '2026-12-02T23:59:59Z' : process.env.PROMO_END,
+  prices: { 1: 199, 2: 249, 3: 329 }
+};
+function promoActive(now = Date.now()) {
+  if (!PROMO.end || PROMO.end === 'off') return false;
+  const end = Date.parse(PROMO.end);
+  return Number.isFinite(end) && now < end;
+}
+function currentPrice(count) {
+  return promoActive() ? PROMO.prices[count] : PACKS[count].price;
+}
+function promoConfigForPage() {
+  if (!promoActive()) return 'null';
+  return JSON.stringify({ name: PROMO.name, endsAt: new Date(Date.parse(PROMO.end)).toISOString(), prices: PROMO.prices, regular: { 1: PACKS[1].price, 2: PACKS[2].price, 3: PACKS[3].price } });
+}
+
 const ALLOWED_STATUSES = ['en_attente', 'confirme', 'en_livraison', 'livre', 'annule'];
 
 // Anti-fake orders (modifiables via variables d'environnement)
@@ -226,7 +247,7 @@ function buildPublicOrder(input, ip, userAgent) {
   let count = parseInt(input.packCount, 10);
   if (!PACKS[count]) {
     // compatibilite : deduire le pack depuis le prix envoye
-    const byPrice = Object.keys(PACKS).find(k => PACKS[k].price === Number(input.price));
+    const byPrice = Object.keys(PACKS).find(k => PACKS[k].price === Number(input.price) || PROMO.prices[k] === Number(input.price));
     count = byPrice ? Number(byPrice) : 2;
   }
   const phone = cleanText(input.phone, 20).replace(/[\s.-]/g, '');
@@ -245,7 +266,8 @@ function buildPublicOrder(input, ip, userAgent) {
       address,
       pack: PACKS[count].title,
       packCount: count,
-      price: PACKS[count].price,
+      price: currentPrice(count),
+      promo: promoActive() ? PROMO.name : null,
       status: 'en_attente',
       utmSource: cleanText(input.utmSource, 100) || 'Landing Page',
       utmCampaign: cleanText(input.utmCampaign, 100) || null,
@@ -526,6 +548,17 @@ const server = http.createServer((req, res) => {
       headers['X-Robots-Tag'] = 'noindex, nofollow';
       headers['Cache-Control'] = 'no-store';
     }
+    if (safePath === '/index.html') {
+      // Injecte la config promo (prix + date de fin) : la page affiche exactement les prix du serveur
+      headers['Cache-Control'] = 'no-cache';
+      fs.readFile(filePath, 'utf8', (e, html) => {
+        if (e) { res.writeHead(500); return res.end(); }
+        const body = html.replace('window.MAGNE_PROMO = null;', 'window.MAGNE_PROMO = ' + promoConfigForPage() + ';');
+        res.writeHead(200, headers);
+        res.end(req.method === 'HEAD' ? undefined : body);
+      });
+      return;
+    }
     res.writeHead(200, headers);
     if (req.method === 'HEAD') return res.end();
     fs.createReadStream(filePath).pipe(res);
@@ -534,4 +567,5 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`MagneSteps Server running on http://localhost:${PORT}`);
+  console.log(promoActive() ? `[Promo] ${PROMO.name} active jusqu'a ${PROMO.end} (prix ${JSON.stringify(PROMO.prices)})` : '[Promo] aucune promo active');
 });
