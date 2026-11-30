@@ -43,6 +43,31 @@
     .bf-tag { position:absolute; top:-12px; right:16px; background:#000; color:#fbbf24; border:1px solid #f59e0b; font-size:10px; font-weight:900; padding:2px 10px; border-radius:999px; letter-spacing:.5px; box-shadow:0 2px 8px rgba(0,0,0,.25); }
     .bf-per { display:inline-block; margin-top:4px; font-size:11px; font-weight:800; color:#065f46; background:#d1fae5; border-radius:6px; padding:1px 6px; }
     .bf-row { margin-top:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; border-radius:12px; padding:8px 12px; background:rgba(0,0,0,.45); border:1px solid rgba(245,158,11,.45); }
+    .bf-hero { position:relative; overflow:hidden; background:#000; color:#fff; text-align:center; padding:26px 16px 24px; border-bottom:3px solid #f59e0b; }
+    .bf-hero::before { content:""; position:absolute; inset:-40%; background:radial-gradient(circle at 50% 35%, rgba(245,158,11,.30), transparent 55%); pointer-events:none; }
+    .bf-hero > * { position:relative; }
+    .bf-kicker { display:inline-block; font-size:12px; font-weight:900; color:#000; background:#fbbf24; border-radius:999px; padding:3px 14px; letter-spacing:.3px; }
+    .bf-title { margin-top:10px; font-family:Cairo, system-ui, sans-serif; font-weight:900; font-size:clamp(44px, 12vw, 92px); line-height:1; letter-spacing:2px;
+      background:linear-gradient(100deg,#b45309 0%,#fde68a 25%,#f59e0b 45%,#fff7d6 55%,#f59e0b 65%,#b45309 100%); background-size:250% 100%;
+      -webkit-background-clip:text; background-clip:text; color:transparent; animation:bfShine 3.5s linear infinite; text-shadow:0 0 30px rgba(245,158,11,.25); }
+    @keyframes bfShine { from { background-position:100% 0; } to { background-position:-150% 0; } }
+    .bf-sub { margin-top:8px; font-size:14px; color:#e5e7eb; font-weight:700; }
+    .bf-deals { margin:16px auto 0; max-width:560px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .bf-deal { background:linear-gradient(180deg,#111,#000); border:2px solid #f59e0b; border-radius:16px; padding:12px 8px; }
+    .bf-deal .q { font-size:13px; font-weight:800; color:#fde68a; }
+    .bf-deal .p { font-family:Cairo, sans-serif; font-size:34px; font-weight:900; color:#fff; line-height:1.1; margin-top:2px; }
+    .bf-deal .p small { font-size:14px; color:#fbbf24; }
+    .bf-deal .o { font-size:12px; color:#9ca3af; text-decoration:line-through; }
+    .bf-deal .s { display:inline-block; margin-top:6px; font-size:11px; font-weight:900; color:#000; background:#fbbf24; border-radius:999px; padding:2px 10px; }
+    .bf-deal.best { box-shadow:0 0 0 3px rgba(245,158,11,.25), 0 10px 30px rgba(245,158,11,.25); }
+    .bf-clock { margin:16px auto 0; display:flex; justify-content:center; gap:8px; direction:rtl; }
+    .bf-clock .u { min-width:64px; background:#111; border:1px solid rgba(245,158,11,.5); border-radius:12px; padding:6px 4px; }
+    .bf-clock .n { font-family:ui-monospace, Menlo, monospace; font-size:26px; font-weight:900; color:#fbbf24; line-height:1.1; }
+    .bf-clock .l { font-size:10px; color:#9ca3af; font-weight:700; }
+    .bf-cta { display:inline-flex; align-items:center; gap:8px; margin-top:18px; background:linear-gradient(90deg,#f59e0b,#d97706); color:#000; font-weight:900; font-size:16px; padding:14px 28px; border-radius:14px; box-shadow:0 10px 25px rgba(245,158,11,.35); }
+    .bf-note { margin-top:10px; font-size:11px; color:#9ca3af; }
+    @media (max-width: 639px) { .bf-bar { display:none; } }
+    @media (max-width: 380px) { .bf-deal .p { font-size:28px; } .bf-clock .u { min-width:54px; } .bf-clock .n { font-size:22px; } }
     @keyframes bfPulse { 0%,100%{ box-shadow:0 0 0 0 rgba(245,158,11,.55);} 50%{ box-shadow:0 0 0 6px rgba(245,158,11,0);} }
     .bf-pulse { animation:bfPulse 2s infinite; }
     body {
@@ -1502,6 +1527,38 @@
       bar.innerHTML = `🖤 <b class="bf-gold">BLACK FRIDAY تمدد</b> حتى ${endLabel} • زوجين بـ <b class="bf-gold">${p[2]} درهم</b> • 3 أزواج بـ <b class="bf-gold">${p[3]} درهم</b> <span class="bf-timer bf-countdown"></span>`;
       document.body.insertBefore(bar, document.body.firstChild);
 
+      // Big Black Friday block, right under the header (first thing the visitor sees)
+      const hero = document.createElement('section');
+      hero.className = 'bf-hero';
+      hero.innerHTML = `
+        <div class="bf-kicker">🖤 تمدد حتى ${endLabel} على 23:59</div>
+        <div class="bf-title">BLACK FRIDAY</div>
+        <div class="bf-sub">من بعد ${endLabel}، الأثمنة كترجع عادية</div>
+        <div class="bf-deals">
+          <a href="#order-form" class="bf-deal best" onclick="selectPack(2)">
+            <div class="q">🔥 زوجين</div>
+            <div class="p">${p[2]} <small>درهم</small></div>
+            <div class="o">${reg[2]} درهم</div>
+            <div class="s">وفر ${reg[2] - p[2]} درهم</div>
+          </a>
+          <a href="#order-form" class="bf-deal" onclick="selectPack(3)">
+            <div class="q">👨‍👩‍👧 3 أزواج</div>
+            <div class="p">${p[3]} <small>درهم</small></div>
+            <div class="o">${reg[3]} درهم</div>
+            <div class="s">${perPair(p[3], 3)}</div>
+          </a>
+        </div>
+        <div class="bf-clock">
+          <div class="u"><div class="n" data-bf="d">0</div><div class="l">أيام</div></div>
+          <div class="u"><div class="n" data-bf="h">00</div><div class="l">ساعات</div></div>
+          <div class="u"><div class="n" data-bf="m">00</div><div class="l">دقايق</div></div>
+          <div class="u"><div class="n" data-bf="s">00</div><div class="l">ثواني</div></div>
+        </div>
+        <a href="#order-form" class="bf-cta"><i class="fa-solid fa-cart-shopping"></i> اطلب دابا بثمن Black Friday</a>
+        <div class="bf-note">الدفع عند الاستلام • التوصيل مجاني • المعاينة قبل الدفع</div>`;
+      const siteHeader = document.querySelector('header');
+      if (siteHeader) siteHeader.insertAdjacentElement('afterend', hero);
+
       // Header timer -> real countdown
       const hl = document.getElementById('headerTimerLabel');
       if (hl) hl.textContent = 'Black Friday كيسالي فـ:';
@@ -1562,6 +1619,10 @@
       const tick = () => {
         const left = end.getTime() - Date.now();
         document.querySelectorAll('.bf-countdown').forEach(el => { el.innerHTML = bfCountdownText(left); });
+        const t = Math.max(0, Math.floor(left / 1000));
+        const pad = n => String(n).padStart(2, '0');
+        const parts = { d: Math.floor(t / 86400), h: pad(Math.floor((t % 86400) / 3600)), m: pad(Math.floor((t % 3600) / 60)), s: pad(t % 60) };
+        document.querySelectorAll('[data-bf]').forEach(el => { el.textContent = parts[el.dataset.bf]; });
         if (left <= 0) { clearInterval(timer); setTimeout(() => location.reload(), 1500); }
       };
       const timer = setInterval(tick, 1000);
