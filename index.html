@@ -52,6 +52,11 @@
       -webkit-background-clip:text; background-clip:text; color:transparent; animation:bfShine 3.5s linear infinite; text-shadow:0 0 30px rgba(245,158,11,.25); }
     .bf-title-ar { letter-spacing:0; font-size:clamp(40px, 11vw, 84px); line-height:1.25; }
     @keyframes bfShine { from { background-position:100% 0; } to { background-position:-150% 0; } }
+    .bf-pain { font-family:Cairo, system-ui, sans-serif; font-weight:900; font-size:clamp(22px, 6.4vw, 40px); line-height:1.45; color:#fff; }
+    .bf-pain .hl { color:#fbbf24; }
+    .bf-fix { margin:8px auto 0; max-width:560px; font-size:14px; line-height:1.7; color:#d1d5db; font-weight:600; }
+    .bf-img { display:block; width:min(240px, 62vw); height:auto; margin:12px auto 10px; border-radius:16px; }
+    .bf-hero .bf-title.bf-small { font-size:clamp(26px, 7.5vw, 44px); margin-top:8px; }
     .bf-sub { margin-top:8px; font-size:14px; color:#e5e7eb; font-weight:700; }
     .bf-deals { margin:16px auto 0; max-width:560px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .bf-deal { background:linear-gradient(180deg,#111,#000); border:2px solid #f59e0b; border-radius:16px; padding:12px 8px; }
@@ -1338,7 +1343,14 @@
       });
 
       if (PROMO) { applyPromo(); } else { startHeaderTimer(14 * 60 + 32); }
-      startFakeSalesPopups();
+      // Meta: count taps on any "order" button once per visit (custom event, not used for optimization)
+      let orderClickSent = false;
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a[href="#order-form"]');
+        if (!a || orderClickSent || typeof fbq !== 'function') return;
+        orderClickSent = true;
+        fbq('trackCustom', 'OrderButtonClick');
+      });
       setupDeliveryDate();
     });
 
@@ -1546,8 +1558,11 @@
       const hero = document.createElement('section');
       hero.className = 'bf-hero';
       hero.innerHTML = `
+        <div class="bf-pain">واقف نهار كامل فالخدمة؟<br>رجليك <span class="hl">كيعياو وكيتقلو</span> فآخر النهار؟</div>
+        <p class="bf-fix">فرشة MagneSteps فيها نقاط تدليك كتمتص الصدمات. كتقصها بالمقص على قد صباطك (من 36 حتى 45) وكتلبسها فأي صباط، حتى صباط الخدمة.</p>
+        <img class="bf-img" src="images/comfort-step.webp" alt="فرشات MagneSteps" decoding="async" fetchpriority="high">
         <div class="bf-kicker">${T.kicker}</div>
-        <div class="bf-title${PROMO.theme === 'ny' ? ' bf-title-ar' : ''}">${T.title}</div>
+        <div class="bf-title bf-small${PROMO.theme === 'ny' ? ' bf-title-ar' : ''}">${T.title}</div>
         <div class="bf-sub">${subLine}</div>
         <div class="bf-deals">
           <a href="#order-form" class="bf-deal best" onclick="selectPack(2)">
@@ -1563,7 +1578,7 @@
             <div class="s">${perPair(p[3], 3)}</div>
           </a>
         </div>
-        <div class="bf-clock">
+        <div class="bf-clock" ${(end.getTime() - Date.now()) > 3 * 86400000 ? 'style="display:none"' : ''}>
           <div class="u"><div class="n" data-bf="d">0</div><div class="l">أيام</div></div>
           <div class="u"><div class="n" data-bf="h">00</div><div class="l">ساعات</div></div>
           <div class="u"><div class="n" data-bf="m">00</div><div class="l">دقايق</div></div>
