@@ -41,9 +41,26 @@ function promoActive(now = Date.now()) {
 function currentPrice(count) {
   return promoActive() ? PROMO.prices[count] : PACKS[count].price;
 }
+// Habillage de la promo par periode (memes prix) : Black Friday, puis "عرض آخر العام" jusqu'a la fin.
+// PROMO_BF_END = fin de l'habillage Black Friday.
+const PROMO_BF_END = process.env.PROMO_BF_END || '2026-12-06T23:59:59Z';
+function promoPhase(now = Date.now()) {
+  const bfEnd = Date.parse(PROMO_BF_END);
+  const finalEnd = Date.parse(PROMO.end);
+  if (Number.isFinite(bfEnd) && now < bfEnd && bfEnd < finalEnd) return { theme: 'bf', name: 'BLACK FRIDAY', endsAt: bfEnd };
+  return { theme: 'ny', name: 'عرض آخر العام', endsAt: finalEnd };
+}
 function promoConfigForPage() {
   if (!promoActive()) return 'null';
-  return JSON.stringify({ name: PROMO.name, endsAt: new Date(Date.parse(PROMO.end)).toISOString(), prices: PROMO.prices, regular: { 1: PACKS[1].price, 2: PACKS[2].price, 3: PACKS[3].price } });
+  const ph = promoPhase();
+  return JSON.stringify({
+    name: ph.name,
+    theme: ph.theme,
+    endsAt: new Date(ph.endsAt).toISOString(),          // fin de la periode affichee (compte a rebours)
+    finalEndsAt: new Date(Date.parse(PROMO.end)).toISOString(), // fin reelle des prix promo
+    prices: PROMO.prices,
+    regular: { 1: PACKS[1].price, 2: PACKS[2].price, 3: PACKS[3].price }
+  });
 }
 
 const ALLOWED_STATUSES = ['en_attente', 'confirme', 'en_livraison', 'livre', 'annule'];
@@ -267,7 +284,7 @@ function buildPublicOrder(input, ip, userAgent) {
       pack: PACKS[count].title,
       packCount: count,
       price: currentPrice(count),
-      promo: promoActive() ? PROMO.name : null,
+      promo: promoActive() ? promoPhase().name : null,
       status: 'en_attente',
       utmSource: cleanText(input.utmSource, 100) || 'Landing Page',
       utmCampaign: cleanText(input.utmCampaign, 100) || null,
@@ -571,5 +588,5 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`MagneSteps Server running on http://localhost:${PORT}`);
-  console.log(promoActive() ? `[Promo] ${PROMO.name} active jusqu'a ${PROMO.end} (prix ${JSON.stringify(PROMO.prices)})` : '[Promo] aucune promo active');
+  console.log(promoActive() ? `[Promo] prix ${JSON.stringify(PROMO.prices)} jusqu'a ${PROMO.end} (habillage Black Friday jusqu'a ${PROMO_BF_END}, puis "عرض آخر العام")` : '[Promo] aucune promo active');
 });

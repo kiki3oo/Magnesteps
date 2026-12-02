@@ -50,6 +50,7 @@
     .bf-title { margin-top:10px; font-family:Cairo, system-ui, sans-serif; font-weight:900; font-size:clamp(44px, 12vw, 92px); line-height:1; letter-spacing:2px;
       background:linear-gradient(100deg,#b45309 0%,#fde68a 25%,#f59e0b 45%,#fff7d6 55%,#f59e0b 65%,#b45309 100%); background-size:250% 100%;
       -webkit-background-clip:text; background-clip:text; color:transparent; animation:bfShine 3.5s linear infinite; text-shadow:0 0 30px rgba(245,158,11,.25); }
+    .bf-title-ar { letter-spacing:0; font-size:clamp(40px, 11vw, 84px); line-height:1.25; }
     @keyframes bfShine { from { background-position:100% 0; } to { background-position:-150% 0; } }
     .bf-sub { margin-top:8px; font-size:14px; color:#e5e7eb; font-weight:700; }
     .bf-deals { margin:16px auto 0; max-width:560px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
@@ -1519,21 +1520,35 @@
       const endLabel = `${MA_DAYS[end.getDay()]} ${end.getDate()} ${MA_MONTHS[end.getMonth()]}`;
       const reg = PROMO.regular || REGULAR_PRICES;
       const p = PRICES;
+      // Final end of the promo prices (may be later than the end of the current period)
+      const finalEnd = new Date(PROMO.finalEndsAt || PROMO.endsAt);
+      const finalLabel = `${MA_DAYS[finalEnd.getDay()]} ${finalEnd.getDate()} ${MA_MONTHS[finalEnd.getMonth()]}`;
+      const pricesEndHere = finalEnd.getTime() <= end.getTime();
+      // Wording per period: Black Friday, then end-of-year offer (same prices)
+      const T = PROMO.theme === 'ny' ? {
+        icon: '🎉', title: 'عرض آخر العام', short: 'عرض آخر العام', bar: 'عرض آخر العام 2026', tag: '🎉 عرض آخر العام',
+        kicker: `🎉 حتى ${endLabel} على 23:59`, mid: 'آخر فرصة'
+      } : {
+        icon: '🖤', title: 'BLACK FRIDAY', short: 'Black Friday', bar: 'BLACK FRIDAY تمدد', tag: 'BLACK FRIDAY 🖤',
+        kicker: `🖤 تمدد حتى ${endLabel} على 23:59`, mid: 'آخر أيام Black Friday'
+      };
+      // Honest sub-line: only say prices go back to normal if they really do at this countdown's end
+      const subLine = pricesEndHere ? `من بعد ${endLabel}، الأثمنة كترجع عادية` : `هاد الأثمنة صالحة حتى ${finalLabel} على 23:59`;
 
       // Top bar (all screens)
       const bar = document.createElement('a');
       bar.href = '#order-form';
       bar.className = 'bf-bar';
-      bar.innerHTML = `🖤 <b class="bf-gold">BLACK FRIDAY تمدد</b> حتى ${endLabel} • زوجين بـ <b class="bf-gold">${p[2]} درهم</b> • 3 أزواج بـ <b class="bf-gold">${p[3]} درهم</b> <span class="bf-timer bf-countdown"></span>`;
+      bar.innerHTML = `${T.icon} <b class="bf-gold">${T.bar}</b> حتى ${endLabel} • زوجين بـ <b class="bf-gold">${p[2]} درهم</b> • 3 أزواج بـ <b class="bf-gold">${p[3]} درهم</b> <span class="bf-timer bf-countdown"></span>`;
       document.body.insertBefore(bar, document.body.firstChild);
 
       // Big Black Friday block, right under the header (first thing the visitor sees)
       const hero = document.createElement('section');
       hero.className = 'bf-hero';
       hero.innerHTML = `
-        <div class="bf-kicker">🖤 تمدد حتى ${endLabel} على 23:59</div>
-        <div class="bf-title">BLACK FRIDAY</div>
-        <div class="bf-sub">من بعد ${endLabel}، الأثمنة كترجع عادية</div>
+        <div class="bf-kicker">${T.kicker}</div>
+        <div class="bf-title${PROMO.theme === 'ny' ? ' bf-title-ar' : ''}">${T.title}</div>
+        <div class="bf-sub">${subLine}</div>
         <div class="bf-deals">
           <a href="#order-form" class="bf-deal best" onclick="selectPack(2)">
             <div class="q">🔥 زوجين</div>
@@ -1554,36 +1569,36 @@
           <div class="u"><div class="n" data-bf="m">00</div><div class="l">دقايق</div></div>
           <div class="u"><div class="n" data-bf="s">00</div><div class="l">ثواني</div></div>
         </div>
-        <a href="#order-form" class="bf-cta"><i class="fa-solid fa-cart-shopping"></i> اطلب دابا بثمن Black Friday</a>
+        <a href="#order-form" class="bf-cta"><i class="fa-solid fa-cart-shopping"></i> اطلب دابا بثمن ${T.short}</a>
         <div class="bf-note">الدفع عند الاستلام • التوصيل مجاني • المعاينة قبل الدفع</div>`;
       const siteHeader = document.querySelector('header');
       if (siteHeader) siteHeader.insertAdjacentElement('afterend', hero);
 
       // Header timer -> real countdown
       const hl = document.getElementById('headerTimerLabel');
-      if (hl) hl.textContent = 'Black Friday كيسالي فـ:';
+      if (hl) hl.textContent = `${T.short} كيسالي فـ:`;
       const ht = document.getElementById('headerTimer');
       if (ht) ht.classList.add('bf-countdown');
 
       // Hero
       const hb = document.getElementById('heroBadgeText');
-      if (hb) hb.textContent = 'BLACK FRIDAY 🖤';
+      if (hb) hb.textContent = T.tag;
       const row = document.getElementById('heroPairRow');
       if (row) {
         row.outerHTML = `
           <div class="bf-row bf-pulse">
-            <span class="text-[12px] font-bold text-white">🖤 زوجين بـ <span class="text-amber-400 font-black text-base">${p[2]} درهم</span> <span class="line-through text-slate-500 text-[11px] font-semibold">${reg[2]} درهم</span></span>
+            <span class="text-[12px] font-bold text-white">${T.icon} زوجين بـ <span class="text-amber-400 font-black text-base">${p[2]} درهم</span> <span class="line-through text-slate-500 text-[11px] font-semibold">${reg[2]} درهم</span></span>
             <span class="text-[11px] font-black text-amber-400 whitespace-nowrap">توفير ${reg[2] - p[2]} درهم</span>
           </div>
           <div class="bf-row">
-            <span class="text-[12px] font-bold text-white">🖤 3 أزواج بـ <span class="text-amber-400 font-black text-base">${p[3]} درهم</span> <span class="line-through text-slate-500 text-[11px] font-semibold">${reg[3]} درهم</span></span>
+            <span class="text-[12px] font-bold text-white">${T.icon} 3 أزواج بـ <span class="text-amber-400 font-black text-base">${p[3]} درهم</span> <span class="line-through text-slate-500 text-[11px] font-semibold">${reg[3]} درهم</span></span>
             <span class="text-[11px] font-black text-amber-400 whitespace-nowrap">${perPair(p[3], 3)}</span>
           </div>`;
       }
 
       // Mid-page banner
       const ml = document.getElementById('midBannerLabel');
-      if (ml) ml.innerHTML = `🖤 BLACK FRIDAY: آخر فرصة • كيسالي فـ <span class="bf-timer bf-countdown"></span>`;
+      if (ml) ml.innerHTML = `${T.icon} ${T.mid} • كيسالي فـ <span class="bf-timer bf-countdown"></span>`;
       const mt = document.getElementById('midBannerTitle');
       if (mt) mt.innerHTML = `3 أزواج بـ <span class="text-amber-400">${p[3]} درهم</span> بلاصة ${reg[3]} (${perPair(p[3], 3)}) + التوصيل بالمجان`;
       const mc = document.getElementById('midBannerCta');
@@ -1591,27 +1606,27 @@
 
       // Order form
       const fb = document.getElementById('formOfferBadge');
-      if (fb) { fb.style.background = '#000'; fb.style.color = '#fbbf24'; fb.style.border = '1px solid #f59e0b'; fb.textContent = `🖤 BLACK FRIDAY: هاد الأثمنة صالحة حتى ${endLabel} على 23:59`; }
+      if (fb) { fb.style.background = '#000'; fb.style.color = '#fbbf24'; fb.style.border = '1px solid #f59e0b'; fb.textContent = `${T.icon} ${T.short}: هاد الأثمنة صالحة حتى ${finalLabel} على 23:59`; }
       [2, 3].forEach(n => {
         const priceEl = document.getElementById('price-' + n);
         const oldEl = document.getElementById('old-' + n);
         const saveEl = document.getElementById('save-' + n);
         if (priceEl) priceEl.textContent = p[n];
         if (oldEl) oldEl.textContent = reg[n] + ' درهم';
-        if (saveEl) saveEl.innerHTML = `🖤 Black Friday: وفر ${reg[n] - p[n]} درهم <span class="bf-per">${perPair(p[n], n)}</span>`;
+        if (saveEl) saveEl.innerHTML = `${T.icon} ${T.short}: وفر ${reg[n] - p[n]} درهم <span class="bf-per">${perPair(p[n], n)}</span>`;
         const card = document.getElementById('packCard-' + n);
         if (card) {
           card.style.position = 'relative';
           const tag = document.createElement('div');
           tag.className = 'bf-tag';
-          tag.textContent = 'BLACK FRIDAY 🖤';
+          tag.textContent = T.tag;
           card.appendChild(tag);
         }
       });
 
       // Sticky bar
       const sl = document.getElementById('stickyLabel');
-      if (sl) sl.textContent = '🖤 ثمن Black Friday:';
+      if (sl) sl.textContent = `${T.icon} ثمن ${T.short}:`;
 
       selectPack(selectedPackData.count);
 
