@@ -1533,7 +1533,7 @@
         kicker: `🖤 تمدد حتى ${endLabel} على 23:59`, mid: 'آخر أيام Black Friday'
       };
       // Honest sub-line: only say prices go back to normal if they really do at this countdown's end
-      const subLine = pricesEndHere ? `من بعد ${endLabel}، الأثمنة كترجع عادية` : `هاد الأثمنة صالحة حتى ${finalLabel} على 23:59`;
+      const subLine = pricesEndHere ? `من بعد ${endLabel}، الأثمنة كترجع عادية` : `⚠️ الكمية محدودة، اطلب دابا قبل ما تسالي`;
 
       // Top bar (all screens)
       const bar = document.createElement('a');
@@ -1606,7 +1606,7 @@
 
       // Order form
       const fb = document.getElementById('formOfferBadge');
-      if (fb) { fb.style.background = '#000'; fb.style.color = '#fbbf24'; fb.style.border = '1px solid #f59e0b'; fb.textContent = `${T.icon} ${T.short}: هاد الأثمنة صالحة حتى ${finalLabel} على 23:59`; }
+      if (fb) { fb.style.background = '#000'; fb.style.color = '#fbbf24'; fb.style.border = '1px solid #f59e0b'; fb.textContent = pricesEndHere ? `${T.icon} ${T.short}: هاد الأثمنة صالحة حتى ${finalLabel} على 23:59` : `${T.icon} ${T.short}: الكمية محدودة، اطلب دابا`; }
       [2, 3].forEach(n => {
         const priceEl = document.getElementById('price-' + n);
         const oldEl = document.getElementById('old-' + n);
