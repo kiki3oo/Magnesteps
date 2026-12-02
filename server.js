@@ -30,7 +30,7 @@ const PACKS = {
 // PROMO_END vide ou "off" = pas de promo. Format ISO, ex: 2026-12-02T23:59:59Z
 const PROMO = {
   name: process.env.PROMO_NAME || 'BLACK FRIDAY',
-  end: process.env.PROMO_END === undefined ? '2026-12-02T23:59:59Z' : process.env.PROMO_END,
+  end: process.env.PROMO_END === undefined ? '2026-12-31T23:59:59Z' : process.env.PROMO_END,
   prices: { 1: 199, 2: 249, 3: 329 }
 };
 function promoActive(now = Date.now()) {
