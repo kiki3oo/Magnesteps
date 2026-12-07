@@ -11,8 +11,9 @@
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2657670258031279');
-    fbq('track', 'PageView');
+    // QA mode (?qa=1): no Meta Pixel at all, so internal tests never reach ad data
+    if (/[?&]qa=1(&|$)/.test(location.search)) { window.__magneQA = true; window.fbq = function(){}; }
+    else { fbq('init', '2657670258031279'); fbq('track', 'PageView'); }
   </script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2657670258031279&ev=PageView&noscript=1" alt=""></noscript>
   <script>window.MAGNE_PROMO = null;</script>
@@ -106,8 +107,8 @@
         <span>🚚 <strong>توصيل مجاني وسريع</strong> لجميع مدن المغرب + <strong>حق فتح الطرد ومعاينته قبل الدفع</strong></span>
       </div>
       <div class="hidden sm:flex items-center space-x-3 space-x-reverse font-tajawal text-brand-400">
-        <i class="fa-solid fa-clock text-amber-400"></i>
-        <span><span id="headerTimerLabel">عرض خاص اليوم:</span> <span id="headerTimer" class="font-mono font-black text-amber-400">00:14:32</span></span>
+        <i class="fa-solid fa-box text-amber-400"></i>
+        <span>كمية محدودة: هاد الدفعة فيها 40 زوج فقط</span>
       </div>
     </div>
   </div>
@@ -164,7 +165,7 @@
             
             <!-- Marketing Options Badges (Restored) -->
             <div class="absolute top-3 right-3 bg-gradient-to-r from-amber-500 to-amber-600 text-dark-950 text-xs font-black px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5">
-              <i class="fa-solid fa-fire text-dark-950"></i> <span id="heroBadgeText">تخفيض حتى 40% اليوم</span>
+              <i class="fa-solid fa-fire text-dark-950"></i> <span id="heroBadgeText">زوجين بـ 249 درهم</span>
             </div>
 
             <div class="absolute top-3 left-3 bg-emerald-600/95 backdrop-blur-sm text-white text-xs font-black px-3 py-1 rounded-full shadow-lg flex items-center gap-1.5 border border-emerald-400/40">
@@ -219,17 +220,7 @@
         <!-- Right Column: Quick Offer & Value Props -->
         <div class="md:col-span-5 flex flex-col justify-between h-full space-y-3.5 text-right">
           <div>
-            <div class="flex items-center gap-2 mb-2">
-              <div class="flex text-amber-400 text-sm">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-              </div>
-              <span class="text-xs font-extrabold text-white">4.9 / 5</span>
-              <span class="text-xs text-slate-400">(أكثر من 2,450 طلب تم تسليمه بالمغرب)</span>
-            </div>
+            
 
             <h3 class="text-xl md:text-2xl font-black text-white">
               فرشات السيليكون الأصلية بنقاط التدليك والمغناطيس
@@ -253,7 +244,7 @@
             </li>
             <li class="flex items-center gap-2.5">
               <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 text-xs"><i class="fa-solid fa-check"></i></span>
-              <span><strong>تهوية مضادة للتعرق والرائحة</strong> لجميع أنواع الأحذية</span>
+              <span><strong>ثقوب تهوية</strong> لجميع أنواع الأحذية</span>
             </li>
           </ul>
 
@@ -275,16 +266,15 @@
                 <span class="text-xs font-bold text-slate-400">زوج واحد:</span>
                 <div class="flex items-baseline gap-2 mt-0.5">
                   <span class="text-3xl font-black text-amber-400 font-cairo">199 <small class="text-base font-bold text-white">درهم</small></span>
-                  <span class="text-sm line-through text-slate-500 font-semibold">299 درهم</span>
                 </div>
               </div>
               <span class="bg-gradient-to-r from-amber-500 to-amber-600 text-dark-950 font-black text-xs px-3 py-1 rounded-full shadow">
-                توفير 100 درهم
+                الدفع عند الاستلام
               </span>
             </div>
             <div id="heroPairRow" class="mt-2 flex items-center justify-between gap-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-3 py-2">
-              <span class="text-[12px] font-bold text-white">🔥 زوجين بـ <span class="text-amber-400 font-black text-base">299 درهم</span> <span class="line-through text-slate-500 text-[11px] font-semibold">499 درهم</span></span>
-              <span class="text-[11px] font-black text-amber-400 whitespace-nowrap">توفير 200 درهم</span>
+              <span class="text-[12px] font-bold text-white">🔥 زوجين بـ <span class="text-amber-400 font-black text-base">249 درهم</span></span>
+              <span class="text-[11px] font-black text-amber-400 whitespace-nowrap">3 أزواج بـ 329 درهم</span>
             </div>
             
             <!-- Delivery Estimation Banner (CR & Delivery Rate Booster) -->
@@ -316,6 +306,217 @@
           </div>
 
         </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SPECIAL PACKS & OPTIMIZED COD ORDER FORM (MAX CONVERSION & CONFIRMATION RATE) -->
+  <section id="order-form" class="relative py-14 md:py-20 bg-slate-100 scroll-mt-12 overflow-hidden border-t border-slate-200">
+    <!-- Authentic MagneSteps Studio Background (Box on left, insoles on right) -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+      <img loading="lazy" decoding="async" src="images/checkout-bg.webp" alt="MagneSteps Checkout Background" class="w-full h-full object-cover object-center opacity-70 md:opacity-85">
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-50/70 via-transparent to-slate-100/80"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4">
+      
+      <!-- Section Title & Timer -->
+      <div class="text-center mb-10">
+        <span id="formOfferBadge" class="inline-block bg-gradient-to-r from-amber-500 to-amber-600 text-dark-950 text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider mb-2 shadow-md">
+          📦 كمية محدودة: هاد الدفعة فيها 40 زوج فقط
+        </span>
+        <h3 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 drop-shadow-sm">
+          استمارة الطلب السريع والدفع عند الاستلام
+        </h3>
+        <p class="text-slate-600 text-xs md:text-sm mt-1.5 font-medium">عمر معلوماتك دابا، والتوصيل كيوصلك حتى للدار: 24 إلى 48 ساعة فالمدن الكبرى، و2 حتى 4 أيام فالمدن الصغيرة</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        
+        <!-- Packs Selection -->
+        <div class="md:col-span-5 space-y-4">
+          <label class="block text-sm font-black text-slate-900 mb-2 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-dark-900 text-amber-400 flex items-center justify-center text-xs font-black shadow-sm">1</span>
+            <span>اختر العرض المناسب لك:</span>
+          </label>
+
+          <!-- Pack 2 (Best Seller - Amber / Gold highlighted) -->
+          <div onclick="selectPack(2)" id="packCard-2" class="cursor-pointer relative p-4 rounded-2xl border-2 border-amber-500 bg-amber-50/70 shadow-md transition duration-200">
+            <div class="absolute -top-3 left-4 bg-gradient-to-r from-amber-500 to-amber-600 text-dark-950 text-[10px] font-black px-3 py-0.5 rounded-full shadow">
+              ⭐ العرض الرئيسي
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="pack_selection" id="radio-2" checked class="w-5 h-5 text-amber-600 focus:ring-amber-500">
+                <div>
+                  <h4 class="font-black text-slate-900 text-base">باك 2 أزواج (زوجين)</h4>
+                  <p class="text-xs text-slate-600">لك ولشخص عزيز أو للتبديل بين الأحذية</p>
+                </div>
+              </div>
+              <div class="text-left font-cairo">
+                <span class="text-xl font-black text-amber-700"><span id="price-2">249</span> <small class="text-xs">درهم</small></span>
+              </div>
+            </div>
+            <div class="mt-2 text-[11px] font-bold text-amber-800 flex items-center justify-between border-t border-amber-200 pt-2">
+              <span id="save-2">حوالي 125 درهم للزوج</span>
+              <span class="text-brand-700">🚚 شحن مجاني</span>
+            </div>
+          </div>
+
+          <!-- Pack 1 (Standard) -->
+          <div onclick="selectPack(1)" id="packCard-1" class="cursor-pointer p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition duration-200">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="pack_selection" id="radio-1" class="w-5 h-5 text-brand-600 focus:ring-brand-500">
+                <div>
+                  <h4 class="font-black text-slate-900 text-base">باك زوج واحد (1 زوج)</h4>
+                  <p class="text-xs text-slate-500">باك التجربة لشخص واحد</p>
+                </div>
+              </div>
+              <div class="text-left font-cairo">
+                <span class="text-xl font-black text-slate-900">199 <small class="text-xs">درهم</small></span>
+              </div>
+            </div>
+            <div class="mt-2 text-[11px] font-bold text-slate-600 flex items-center justify-between border-t border-slate-100 pt-2">
+              <span>199 درهم للزوج</span>
+              <span class="text-brand-600">🚚 شحن مجاني</span>
+            </div>
+          </div>
+
+          <!-- Pack 3 (Family Pack) -->
+          <div onclick="selectPack(3)" id="packCard-3" class="cursor-pointer p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition duration-200">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <input type="radio" name="pack_selection" id="radio-3" class="w-5 h-5 text-brand-600 focus:ring-brand-500">
+                <div>
+                  <h4 class="font-black text-slate-900 text-base">باك العائلة (3 أزواج)</h4>
+                  <p class="text-xs text-slate-500">3 أزواج كاملة لجميع أفراد الأسرة</p>
+                </div>
+              </div>
+              <div class="text-left font-cairo">
+                <span class="text-xl font-black text-slate-900"><span id="price-3">329</span> <small class="text-xs">درهم</small></span>
+              </div>
+            </div>
+            <div class="mt-2 text-[11px] font-bold text-amber-700 flex items-center justify-between border-t border-slate-100 pt-2">
+              <span id="save-3">حوالي 110 درهم للزوج</span>
+              <span class="text-brand-600">🚚 شحن مجاني</span>
+            </div>
+          </div>
+
+          <!-- Anti-Scam / Reassurance Note -->
+          <div class="bg-white/95 backdrop-blur-md border border-emerald-500/30 text-slate-800 text-xs p-4 rounded-2xl flex items-start gap-3 shadow-md">
+            <i class="fa-solid fa-shield-halved text-xl text-emerald-600 flex-shrink-0 mt-0.5"></i>
+            <div>
+              <strong class="block font-bold text-sm text-slate-900">ضمان المعاينة قبل الدفع:</strong>
+              <span class="text-[11px] text-slate-600 leading-relaxed block mt-0.5">
+                عند وصول موزع التوصيل، يحق لك فتح الطرد والتأكد من جودة المنتج ومطابقته قبل دفع أي درهم.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COD Order Form Container -->
+        <div class="md:col-span-7 bg-white/95 backdrop-blur-md p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-200">
+          <div class="border-b border-slate-150 pb-4 mb-5">
+            <h4 class="text-lg font-black text-slate-900 flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-dark-900 text-amber-400 flex items-center justify-center text-xs font-black">2</span>
+              <span>أدخل معلومات التوصيل بدقة:</span>
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">سنتصل بك هاتفياً لتأكيد إرسال الطلبية</p>
+          </div>
+
+          <form id="codOrderForm" onsubmit="handleOrderSubmit(event)" class="space-y-4">
+            
+            <!-- Anti-Bot Honeypot Field (Invisible to humans) -->
+            <input type="text" name="b_extra_hp" id="formHoneypot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;">
+
+            <!-- Full Name -->
+            <div>
+              <label for="fullName" class="block text-xs font-bold text-slate-700 mb-1">الاسم والنسب الكامل *</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 pointer-events-none">
+                  <i class="fa-solid fa-user"></i>
+                </span>
+                <input type="text" id="fullName" required placeholder="مثال: محمد العلوي" class="w-full pr-10 pl-3 py-3 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition bg-slate-50/50">
+              </div>
+            </div>
+
+            <!-- Phone Number with Live Moroccan Format Validation (Confirmation Rate Booster) -->
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label for="phoneNumber" class="block text-xs font-bold text-slate-700">رقم الهاتف الشغال (06 / 07 / 05) *</label>
+                <span id="phoneStatusText" class="text-[10px] font-bold text-slate-400">10 أرقام</span>
+              </div>
+              <div class="relative">
+                <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 pointer-events-none">
+                  <i class="fa-solid fa-phone"></i>
+                </span>
+                <input type="tel" id="phoneNumber" required oninput="validateMoroccanPhone(this)" placeholder="مثال: 0612345678" maxlength="10" class="w-full pr-10 pl-10 py-3 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition bg-slate-50/50 text-left font-mono" dir="ltr">
+                <span id="phoneCheckIcon" class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-300 pointer-events-none">
+                  <i class="fa-solid fa-circle-check"></i>
+                </span>
+              </div>
+              <span class="text-[10px] text-amber-800 font-semibold mt-1 block">
+                ⚠️ يرجى التأكد من الرقم، سيتصل بك فريقنا لتأكيد موعد التوصيل قبل إرسال الطرد
+              </span>
+            </div>
+
+            <!-- City & Address Combined -->
+            <div>
+              <label for="address" class="block text-xs font-bold text-slate-700 mb-1">المدينة والعنوان الكامل *</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 pointer-events-none">
+                  <i class="fa-solid fa-map-location-dot"></i>
+                </span>
+                <input type="text" id="address" required placeholder="مثال: الدار البيضاء، حي السلام، زنقة 14، رقم 22" class="w-full pr-10 pl-3 py-3 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition bg-slate-50/50">
+              </div>
+            </div>
+            <!-- Order Summary Box -->
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 mt-4">
+              <div class="flex justify-between text-xs text-slate-600 mb-1.5">
+                <span>المنتج:</span>
+                <span class="font-bold text-slate-800" id="summaryPackTitle">باك 2 أزواج (زوجين)</span>
+              </div>
+              <div class="flex justify-between text-xs text-slate-600 mb-1.5">
+                <span>مصاريف الشحن والتوصيل:</span>
+                <span class="font-bold text-brand-600">مجاني</span>
+              </div>
+              <div class="flex justify-between text-xs text-slate-600 mb-2">
+                <span>طريقة الدفع:</span>
+                <span class="font-bold text-slate-800">الدفع نقداً بعد المعاينة (COD)</span>
+              </div>
+              <div class="border-t border-slate-200 pt-2 flex justify-between items-baseline">
+                <span class="font-black text-slate-900 text-sm">المجموع الصافي:</span>
+                <span class="font-cairo text-2xl font-black text-amber-600" id="summaryTotal">249 درهم</span>
+              </div>
+            </div>
+
+            <!-- Serious Buyer Commitment Notice (Diminuer les retours) -->
+            <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 text-[11px] flex items-center gap-2">
+              <i class="fa-solid fa-triangle-exclamation text-amber-600 text-sm flex-shrink-0"></i>
+              <span>المرجو التأكد من الطلب فقط في حالة الجدية التامة لتجنب إلحاق الضرر بمصاريف الشحن.</span>
+            </div>
+
+            <!-- Submit error (shown only when the order could not be saved) -->
+            <div id="orderError" class="hidden p-3 bg-red-50/60 rounded-xl border border-red-200 text-red-900 text-xs" role="alert">
+              <strong class="block font-bold text-sm mb-1">ما قدرناش نسجلو الطلب دابا.</strong>
+              <span id="orderErrorText">عاود المحاولة، ولا صيفط لينا الطلب فواتساب.</span>
+              <a id="orderErrorWhatsapp" href="#" target="_blank" rel="noopener" class="mt-2 inline-flex items-center gap-1.5 font-bold text-emerald-700 underline"><i class="fa-brands fa-whatsapp"></i> صيفط الطلب فواتساب</a>
+            </div>
+
+            <!-- Submit Button (Amber / Gold pulse) -->
+            <button type="submit" id="submitBtn" class="pulse-btn w-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-600 hover:to-amber-700 active:scale-[0.98] text-dark-950 font-black py-4 px-6 rounded-2xl text-lg shadow-xl shadow-amber-500/40 flex items-center justify-center gap-3 transition">
+              <i class="fa-solid fa-circle-check text-xl"></i>
+              <span>تأكيد الطلب الآن</span>
+            </button>
+
+            <p class="text-center text-[11px] text-slate-400 mt-2">
+              🔒 معلوماتك في أمان تام ولن يتم مشاركتها أبداً
+            </p>
+          </form>
+        </div>
+
       </div>
 
     </div>
@@ -353,7 +554,7 @@
         <div class="w-12 h-12 rounded-full bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl mb-2">
           <i class="fa-solid fa-headset"></i>
         </div>
-        <h4 class="font-bold text-white text-sm">خدمة زبناء هاتفية 7/7</h4>
+        <h4 class="font-bold text-white text-sm">خدمة الزبناء بالهاتف وواتساب</h4>
         <p class="text-xs text-slate-400 mt-0.5">متابعة دقيقة حتى تستلم طلبك</p>
       </div>
 
@@ -494,7 +695,7 @@
             <div class="p-5 flex-1 flex flex-col justify-between">
               <h4 class="text-base font-bold text-white mb-2">الفرشات الأصلية MagneSteps</h4>
               <p class="text-slate-400 text-xs leading-relaxed">
-                صحة رجليك كتأثر على نهارك ومزاجك كامل. مع MagneSteps الأصلية غاترجع تمارس نشاطك، خدمتك وخرجاتك بخفة وراحة تامة.
+                MagneSteps فرشة ديال الراحة فالصباط، كتستعملها فالخدمة والخرجات والمشي اليومي.
               </p>
             </div>
           </div>
@@ -573,7 +774,7 @@
             </li>
             <li class="flex items-start gap-2.5">
               <i class="fa-solid fa-circle-check text-brand-600 mt-0.5 flex-shrink-0"></i>
-              <span>راحة وخفة كأنك كتمشي فوق السحاب طيلة 10 ساعات متواصلة</span>
+              <span>فرشة مريحة أكثر من الفرشة العادية ديال الصباط</span>
             </li>
             <li class="flex items-start gap-2.5">
               <i class="fa-solid fa-circle-check text-brand-600 mt-0.5 flex-shrink-0"></i>
@@ -635,9 +836,9 @@
           <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-600 flex items-center justify-center text-2xl mb-4">
             <i class="fa-solid fa-shield-virus"></i>
           </div>
-          <h4 class="text-base font-black text-slate-900 mb-2">طبقة الفضة المضادة للبكتيريا</h4>
+          <h4 class="text-base font-black text-slate-900 mb-2">ثقوب التهوية</h4>
           <p class="text-slate-600 text-xs leading-relaxed">
-            نسيج مشبّع بأيونات الفضة (Antimicrobial Silver) كيعاون يحد من الرائحة الكريهة ويحافظ على انتعاش قدميك.
+            الفرشة فيها ثقوب كتخلي الهوا يدوز تحت الرجل.
           </p>
         </div>
 
@@ -824,333 +1025,17 @@
     <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-right">
       <div>
         <span id="midBannerLabel" class="text-amber-400 font-black text-xs uppercase tracking-wider block mb-1">
-          ⏳ عرض استثنائي لليوم فقط
+          📦 كمية محدودة: هاد الدفعة فيها 40 زوج فقط
         </span>
         <h4 id="midBannerTitle" class="text-xl md:text-2xl font-black text-white">
-          وفر حتى 300 درهم مع باك العائلة + التوصيل بالمجان حتى لباب الدار
+          زوجين بـ 249 درهم • 3 أزواج بـ 329 درهم • التوصيل بالمجان حتى لباب الدار
         </h4>
         <p class="text-slate-400 text-xs mt-0.5">الدفع نقدًا عند الاستلام بعد معاينة المنتج والتأكد من الجودة</p>
       </div>
       <a href="#order-form" class="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 active:scale-95 text-dark-950 font-black py-3.5 px-8 rounded-xl text-sm shadow-xl flex items-center gap-2 whitespace-nowrap transition">
         <i class="fa-solid fa-cart-arrow-down"></i>
-        <span id="midBannerCta">اطلب الآن قبل نفاد المخزون</span>
+        <span id="midBannerCta">اطلب الآن</span>
       </a>
-    </div>
-  </section>
-
-  <!-- SPECIAL PACKS & OPTIMIZED COD ORDER FORM (MAX CONVERSION & CONFIRMATION RATE) -->
-  <section id="order-form" class="relative py-14 md:py-20 bg-slate-100 scroll-mt-12 overflow-hidden border-t border-slate-200">
-    <!-- Authentic MagneSteps Studio Background (Box on left, insoles on right) -->
-    <div class="absolute inset-0 z-0 pointer-events-none">
-      <img loading="lazy" decoding="async" src="images/checkout-bg.webp" alt="MagneSteps Checkout Background" class="w-full h-full object-cover object-center opacity-70 md:opacity-85">
-      <div class="absolute inset-0 bg-gradient-to-b from-slate-50/70 via-transparent to-slate-100/80"></div>
-    </div>
-
-    <div class="relative z-10 max-w-5xl mx-auto px-4">
-      
-      <!-- Section Title & Timer -->
-      <div class="text-center mb-10">
-        <span id="formOfferBadge" class="inline-block bg-gradient-to-r from-amber-500 to-amber-600 text-dark-950 text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider mb-2 shadow-md">
-          ⚡ عرض خاص بالمغرب: ينتهي قريباً والمخزون محدود
-        </span>
-        <h3 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 drop-shadow-sm">
-          استمارة الطلب السريع والدفع عند الاستلام
-        </h3>
-        <p class="text-slate-600 text-xs md:text-sm mt-1.5 font-medium">عمر معلوماتك دابا، والتوصيل كيوصلك حتى للدار: 24 إلى 48 ساعة فالمدن الكبرى، و2 حتى 4 أيام فالمدن الصغيرة</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-        
-        <!-- Packs Selection -->
-        <div class="md:col-span-5 space-y-4">
-          <label class="block text-sm font-black text-slate-900 mb-2 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-full bg-dark-900 text-amber-400 flex items-center justify-center text-xs font-black shadow-sm">1</span>
-            <span>اختر العرض المناسب لك:</span>
-          </label>
-
-          <!-- Pack 2 (Best Seller - Amber / Gold highlighted) -->
-          <div onclick="selectPack(2, 299)" id="packCard-2" class="cursor-pointer relative p-4 rounded-2xl border-2 border-amber-500 bg-amber-50/70 shadow-md transition duration-200">
-            <div class="absolute -top-3 left-4 bg-gradient-to-r from-amber-500 to-amber-600 text-dark-950 text-[10px] font-black px-3 py-0.5 rounded-full shadow">
-              🔥 الأكثر طلباً (الأفضل قيمة)
-            </div>
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <input type="radio" name="pack_selection" id="radio-2" checked class="w-5 h-5 text-amber-600 focus:ring-amber-500">
-                <div>
-                  <h4 class="font-black text-slate-900 text-base">باك 2 أزواج (زوجين)</h4>
-                  <p class="text-xs text-slate-600">لك ولشخص عزيز أو للتبديل بين الأحذية</p>
-                </div>
-              </div>
-              <div class="text-left font-cairo">
-                <span class="text-xl font-black text-amber-700"><span id="price-2">299</span> <small class="text-xs">درهم</small></span>
-                <span id="old-2" class="block text-[11px] line-through text-slate-400">499 درهم</span>
-              </div>
-            </div>
-            <div class="mt-2 text-[11px] font-bold text-amber-800 flex items-center justify-between border-t border-amber-200 pt-2">
-              <span id="save-2">وفر 200 درهم كاملة</span>
-              <span class="text-brand-700">🚚 شحن مجاني</span>
-            </div>
-          </div>
-
-          <!-- Pack 1 (Standard) -->
-          <div onclick="selectPack(1, 199)" id="packCard-1" class="cursor-pointer p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition duration-200">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <input type="radio" name="pack_selection" id="radio-1" class="w-5 h-5 text-brand-600 focus:ring-brand-500">
-                <div>
-                  <h4 class="font-black text-slate-900 text-base">باك زوج واحد (1 زوج)</h4>
-                  <p class="text-xs text-slate-500">باك التجربة لشخص واحد</p>
-                </div>
-              </div>
-              <div class="text-left font-cairo">
-                <span class="text-xl font-black text-slate-900">199 <small class="text-xs">درهم</small></span>
-                <span class="block text-[11px] line-through text-slate-400">299 درهم</span>
-              </div>
-            </div>
-            <div class="mt-2 text-[11px] font-bold text-slate-600 flex items-center justify-between border-t border-slate-100 pt-2">
-              <span>وفر 100 درهم</span>
-              <span class="text-brand-600">🚚 شحن مجاني</span>
-            </div>
-          </div>
-
-          <!-- Pack 3 (Family Pack) -->
-          <div onclick="selectPack(3, 399)" id="packCard-3" class="cursor-pointer p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition duration-200">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <input type="radio" name="pack_selection" id="radio-3" class="w-5 h-5 text-brand-600 focus:ring-brand-500">
-                <div>
-                  <h4 class="font-black text-slate-900 text-base">باك العائلة (3 أزواج)</h4>
-                  <p class="text-xs text-slate-500">3 أزواج كاملة لجميع أفراد الأسرة</p>
-                </div>
-              </div>
-              <div class="text-left font-cairo">
-                <span class="text-xl font-black text-slate-900"><span id="price-3">399</span> <small class="text-xs">درهم</small></span>
-                <span id="old-3" class="block text-[11px] line-through text-slate-400">699 درهم</span>
-              </div>
-            </div>
-            <div class="mt-2 text-[11px] font-bold text-amber-700 flex items-center justify-between border-t border-slate-100 pt-2">
-              <span id="save-3">وفر 300 درهم كاملة!</span>
-              <span class="text-brand-600">🚚 شحن مجاني</span>
-            </div>
-          </div>
-
-          <!-- Anti-Scam / Reassurance Note -->
-          <div class="bg-white/95 backdrop-blur-md border border-emerald-500/30 text-slate-800 text-xs p-4 rounded-2xl flex items-start gap-3 shadow-md">
-            <i class="fa-solid fa-shield-halved text-xl text-emerald-600 flex-shrink-0 mt-0.5"></i>
-            <div>
-              <strong class="block font-bold text-sm text-slate-900">ضمان المعاينة قبل الدفع:</strong>
-              <span class="text-[11px] text-slate-600 leading-relaxed block mt-0.5">
-                عند وصول موزع التوصيل، يحق لك فتح الطرد والتأكد من جودة المنتج ومطابقته قبل دفع أي درهم.
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- COD Order Form Container -->
-        <div class="md:col-span-7 bg-white/95 backdrop-blur-md p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-200">
-          <div class="border-b border-slate-150 pb-4 mb-5">
-            <h4 class="text-lg font-black text-slate-900 flex items-center gap-2">
-              <span class="w-7 h-7 rounded-full bg-dark-900 text-amber-400 flex items-center justify-center text-xs font-black">2</span>
-              <span>أدخل معلومات التوصيل بدقة:</span>
-            </h4>
-            <p class="text-xs text-slate-500 mt-1">سنتصل بك هاتفياً لتأكيد إرسال الطلبية</p>
-          </div>
-
-          <form id="codOrderForm" onsubmit="handleOrderSubmit(event)" class="space-y-4">
-            
-            <!-- Anti-Bot Honeypot Field (Invisible to humans) -->
-            <input type="text" name="b_extra_hp" id="formHoneypot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;">
-
-            <!-- Full Name -->
-            <div>
-              <label for="fullName" class="block text-xs font-bold text-slate-700 mb-1">الاسم والنسب الكامل *</label>
-              <div class="relative">
-                <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 pointer-events-none">
-                  <i class="fa-solid fa-user"></i>
-                </span>
-                <input type="text" id="fullName" required placeholder="مثال: محمد العلوي" class="w-full pr-10 pl-3 py-3 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition bg-slate-50/50">
-              </div>
-            </div>
-
-            <!-- Phone Number with Live Moroccan Format Validation (Confirmation Rate Booster) -->
-            <div>
-              <div class="flex justify-between items-center mb-1">
-                <label for="phoneNumber" class="block text-xs font-bold text-slate-700">رقم الهاتف الشغال (06 / 07 / 05) *</label>
-                <span id="phoneStatusText" class="text-[10px] font-bold text-slate-400">10 أرقام</span>
-              </div>
-              <div class="relative">
-                <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 pointer-events-none">
-                  <i class="fa-solid fa-phone"></i>
-                </span>
-                <input type="tel" id="phoneNumber" required oninput="validateMoroccanPhone(this)" placeholder="مثال: 0612345678" maxlength="10" class="w-full pr-10 pl-10 py-3 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition bg-slate-50/50 text-left font-mono" dir="ltr">
-                <span id="phoneCheckIcon" class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-300 pointer-events-none">
-                  <i class="fa-solid fa-circle-check"></i>
-                </span>
-              </div>
-              <span class="text-[10px] text-amber-800 font-semibold mt-1 block">
-                ⚠️ يرجى التأكد من الرقم، سيتصل بك فريقنا لتأكيد موعد التوصيل قبل إرسال الطرد
-              </span>
-            </div>
-
-            <!-- City & Address Combined -->
-            <div>
-              <label for="address" class="block text-xs font-bold text-slate-700 mb-1">المدينة والعنوان الكامل *</label>
-              <div class="relative">
-                <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 pointer-events-none">
-                  <i class="fa-solid fa-map-location-dot"></i>
-                </span>
-                <input type="text" id="address" required placeholder="مثال: الدار البيضاء، حي السلام، زنقة 14، رقم 22" class="w-full pr-10 pl-3 py-3 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition bg-slate-50/50">
-              </div>
-            </div>
-            <!-- Order Summary Box -->
-            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 mt-4">
-              <div class="flex justify-between text-xs text-slate-600 mb-1.5">
-                <span>المنتج:</span>
-                <span class="font-bold text-slate-800" id="summaryPackTitle">باك 2 أزواج (الأكثر طلباً)</span>
-              </div>
-              <div class="flex justify-between text-xs text-slate-600 mb-1.5">
-                <span>مصاريف الشحن والتوصيل:</span>
-                <span class="font-bold text-brand-600">مجاني</span>
-              </div>
-              <div class="flex justify-between text-xs text-slate-600 mb-2">
-                <span>طريقة الدفع:</span>
-                <span class="font-bold text-slate-800">الدفع نقداً بعد المعاينة (COD)</span>
-              </div>
-              <div class="border-t border-slate-200 pt-2 flex justify-between items-baseline">
-                <span class="font-black text-slate-900 text-sm">المجموع الصافي:</span>
-                <span class="font-cairo text-2xl font-black text-amber-600" id="summaryTotal">299 درهم</span>
-              </div>
-            </div>
-
-            <!-- Serious Buyer Commitment Notice (Diminuer les retours) -->
-            <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 text-[11px] flex items-center gap-2">
-              <i class="fa-solid fa-triangle-exclamation text-amber-600 text-sm flex-shrink-0"></i>
-              <span>المرجو التأكد من الطلب فقط في حالة الجدية التامة لتجنب إلحاق الضرر بمصاريف الشحن.</span>
-            </div>
-
-            <!-- Submit Button (Amber / Gold pulse) -->
-            <button type="submit" id="submitBtn" class="pulse-btn w-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-600 hover:to-amber-700 active:scale-[0.98] text-dark-950 font-black py-4 px-6 rounded-2xl text-lg shadow-xl shadow-amber-500/40 flex items-center justify-center gap-3 transition">
-              <i class="fa-solid fa-circle-check text-xl"></i>
-              <span>تأكيد الطلب الآن</span>
-            </button>
-
-            <p class="text-center text-[11px] text-slate-400 mt-2">
-              🔒 معلوماتك في أمان تام ولن يتم مشاركتها أبداً
-            </p>
-          </form>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- REAL MOROCCAN CUSTOMER REVIEWS -->
-  <section class="py-14 md:py-20 bg-gradient-to-b from-slate-50 via-white to-slate-50 border-t border-slate-200/80">
-    <div class="max-w-5xl mx-auto px-4">
-      <div class="text-center mb-10">
-        <span class="text-brand-600 font-extrabold text-xs uppercase tracking-wider">شهادات حقيقية وموثقة</span>
-        <h3 class="text-2xl md:text-3xl font-black text-slate-900 mt-1">آراء زبنائنا في مختلف المدن المغربية</h3>
-        <p class="text-slate-500 text-xs md:text-sm mt-1">هادشي لي قالو الناس بعدما جربو MagneSteps™</p>
-        
-        <!-- Aggregate Rating Badge -->
-        <div class="inline-flex items-center gap-2 mt-3 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 shadow-sm">
-          <div class="flex text-amber-400 text-xs">
-            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-          </div>
-          <span class="text-xs font-black text-slate-800">4.9 / 5</span>
-          <span class="text-[11px] text-slate-500 font-semibold">(أكثر من 2,450 طلب تم تسليمه بالمغرب)</span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        
-        <!-- Review 1 -->
-        <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col justify-between hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
-          <div>
-            <div class="flex text-amber-400 text-xs mb-3">
-              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p class="text-slate-700 text-xs md:text-sm leading-relaxed mb-4">
-              "أنا أستاذ وكنوقف قرابة 6 ساعات فاليوم، كان كيقتلني أسفل الظهر والركابي. جربت هاد الفرشات صراحة من النهار الثالث حسيت بفرق شاسع ورجلي ولاو خفاف. شكراً على سرعة التوصيل فالدار البيضاء."
-            </p>
-          </div>
-          <div class="flex items-center gap-3 pt-3 border-t border-slate-200">
-            <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-800 font-black flex items-center justify-center text-sm">ع</div>
-            <div>
-              <h5 class="text-xs font-bold text-slate-900">عمر بنجلون</h5>
-              <span class="text-[11px] text-slate-400 flex items-center gap-1">
-                <i class="fa-solid fa-circle-check text-brand-500"></i> الدار البيضاء (مشتري موثق)
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Review 2 -->
-        <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col justify-between hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
-          <div>
-            <div class="flex text-amber-400 text-xs mb-3">
-              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p class="text-slate-700 text-xs md:text-sm leading-relaxed mb-4">
-              "وصلاتني الكولية للرباط فـ 24 ساعة، قلبتها عاد عطيت الفلوس للفرور. قطعتها بالمقص على مقاس صباطي 38 وجات ساهلة ومريحة بزاف ومكتعرقش الرجل نهائياً."
-            </p>
-          </div>
-          <div class="flex items-center gap-3 pt-3 border-t border-slate-200">
-            <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 font-black flex items-center justify-center text-sm">ف</div>
-            <div>
-              <h5 class="text-xs font-bold text-slate-900">فاطمة الزهراء ح.</h5>
-              <span class="text-[11px] text-slate-400 flex items-center gap-1">
-                <i class="fa-solid fa-circle-check text-brand-500"></i> الرباط (مشتري موثق)
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Review 3 -->
-        <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col justify-between hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
-          <div>
-            <div class="flex text-amber-400 text-xs mb-3">
-              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p class="text-slate-700 text-xs md:text-sm leading-relaxed mb-4">
-              "خديت الباك ديال زوجين 299 درهم، وحدة درتها فصباط الخدمة ووحدة فالسبرديلة ديال لاروندوني. إحساس بالراحة فكل خطوة وكتنقص من الصدمات ديال الحجر."
-            </p>
-          </div>
-          <div class="flex items-center gap-3 pt-3 border-t border-slate-200">
-            <div class="w-10 h-10 rounded-full bg-dark-900 text-amber-400 font-black flex items-center justify-center text-sm">ر</div>
-            <div>
-              <h5 class="text-xs font-bold text-slate-900">رشيد التازي</h5>
-              <span class="text-[11px] text-slate-400 flex items-center gap-1">
-                <i class="fa-solid fa-circle-check text-brand-500"></i> طنجة (مشتري موثق)
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Review 4 -->
-        <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col justify-between hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
-          <div>
-            <div class="flex text-amber-400 text-xs mb-3">
-              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p class="text-slate-700 text-xs md:text-sm leading-relaxed mb-4">
-              "كنخدم مهندس موقع فـ البناء، وكنلبس صباط السيكوريتي 10 ساعات فاليوم. كان ديما كيهلكني فـ كعبي وأسفل ظهري. درت هاد الفرشات لداخل، والله حتى تبدل الإحساس تماماً ولا الصباط خفيف وكنرجع للدار بلا دوك الحريق. الله يرحم الوالدين."
-            </p>
-          </div>
-          <div class="flex items-center gap-3 pt-3 border-t border-slate-200">
-            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 font-black flex items-center justify-center text-sm">ي</div>
-            <div>
-              <h5 class="text-xs font-bold text-slate-900">ياسين المرابط</h5>
-              <span class="text-[11px] text-slate-400 flex items-center gap-1">
-                <i class="fa-solid fa-circle-check text-brand-500"></i> مراكش (مشتري موثق)
-              </span>
-            </div>
-          </div>
-        </div>
-
-
-      </div>
     </div>
   </section>
 
@@ -1200,7 +1085,7 @@
             <i id="faq-icon-4" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
           </h4>
           <p id="faq-ans-4" class="text-xs text-slate-600 mt-2.5 leading-relaxed hidden">
-            نعم بطبيعة الحال، عندك ضمان استبدال مجاني في حالة وجود أي عيب أو مشكل بالمنتج. خدمة الزبناء ديالنا رهن إشارتكم 7/7.
+            نعم بطبيعة الحال، عندك ضمان استبدال مجاني في حالة وجود أي عيب أو مشكل بالمنتج. خدمة الزبناء ديالنا رهن إشارتكم عبر الهاتف وواتساب.
           </p>
         </div>
 
@@ -1210,7 +1095,7 @@
             <i id="faq-icon-5" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
           </h4>
           <p id="faq-ans-5" class="text-xs text-slate-600 mt-2.5 leading-relaxed hidden">
-            إيه، هادو هوما أكثر الناس اللي كيشريوها: الأساتذة، البائعين، الخدامة فالورشات... الدعامة ديال تقوسة القدم ونقاط التدليك كيخففو العيا ديال الوقوف الطويل. ملاحظة: MagneSteps فرشة ديال الراحة، ماشي علاج. إلا عندك مشكل صحي فرجليك، الأحسن تستشير الطبيب ديالك.
+            إيه، تصممات للراحة فالصباط للي كيبقاو واقفين بزاف: الأساتذة، البائعين، الخدامة فالورشات... ملاحظة: MagneSteps فرشة ديال الراحة، ماشي علاج. إلا عندك مشكل صحي فرجليك، الأحسن تستشير الطبيب ديالك.
           </p>
         </div>
 
@@ -1220,7 +1105,7 @@
             <i id="faq-icon-6" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
           </h4>
           <p id="faq-ans-6" class="text-xs text-slate-600 mt-2.5 leading-relaxed hidden">
-            لا نهائياً! الفرشات مجهزة بنسيج مشبع بأيونات الفضة المضادة للبكتيريا، مع أكثر من 250 مسام تهوية هوائي كتحافظ على جفاف وبرودة القدمين وكتحد من الروائح طيلة اليوم.
+            الفرشة فيها ثقوب تهوية كتخلي الهوا يدوز تحت الرجل.
           </p>
         </div>
 
@@ -1230,7 +1115,7 @@
             <i id="faq-icon-7" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
           </h4>
           <p id="faq-ans-7" class="text-xs text-slate-600 mt-2.5 leading-relaxed hidden">
-            نعم! هادا من أكثر الاستعمالات لي كيطلبوها زبنائنا فالمغرب. كتعوض الفرشاة القاصحة ديال صباط السيكوريتي وكتخفف عليك ثقل الحديد وقساوة الأرضية أثناء ساعات العمل الطويلة.
+            نعم. كتقصها على قد صباط السيكوريتي وكتحطها بلاصة الفرشة القاصحة باش يولي الصباط مريح أكثر.
           </p>
         </div>
       </div>
@@ -1259,8 +1144,8 @@
   <!-- MOBILE STICKY BOTTOM BUY BAR (CONVERSION RATE BOOSTER #1 ON MOBILE) -->
   <div class="fixed bottom-0 inset-x-0 z-40 bg-dark-900/95 backdrop-blur-md border-t border-slate-800 p-3 shadow-2xl flex md:hidden items-center justify-between gap-3">
     <div>
-      <span id="stickyLabel" class="text-[10px] text-slate-400 block leading-tight">الثمن بعد التخفيض:</span>
-      <span class="text-lg font-black text-amber-400 font-cairo" id="stickyPriceText">299 درهم</span>
+      <span id="stickyLabel" class="text-[10px] text-slate-400 block leading-tight">الثمن (الدفع عند الاستلام):</span>
+      <span class="text-lg font-black text-amber-400 font-cairo" id="stickyPriceText">249 درهم</span>
     </div>
     <a href="#order-form" class="flex-1 bg-gradient-to-r from-amber-500 to-amber-600 active:scale-95 text-dark-950 font-black py-3 px-4 rounded-xl text-center text-sm shadow-lg flex items-center justify-center gap-2">
       <i class="fa-solid fa-cart-shopping"></i>
@@ -1272,18 +1157,6 @@
   <a href="https://wa.me/212720991683?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B3%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D9%81%D8%B1%D8%B4%D8%A7%D8%AA%20MagneSteps" target="_blank" rel="noopener noreferrer" class="fixed bottom-20 md:bottom-5 left-5 z-50 bg-[#25D366] hover:bg-[#20ba59] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl shadow-green-500/40 transition-transform duration-200 hover:scale-110" title="تواصل عبر الواتساب">
     <i class="fa-brands fa-whatsapp"></i>
   </a>
-
-  <!-- RECENT ORDER POPUP -->
-  <div id="salesPopup" class="fixed bottom-20 md:bottom-5 right-5 z-40 bg-dark-900/95 backdrop-blur-md border border-slate-700 text-white p-3.5 rounded-2xl shadow-2xl flex items-center gap-3 max-w-xs transition-all duration-500 transform translate-y-24 opacity-0 pointer-events-none">
-    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg flex-shrink-0">
-      <i class="fa-solid fa-bag-shopping"></i>
-    </div>
-    <div class="text-[11px]">
-      <p class="font-bold text-white"><span id="popupName">محمد من الدار البيضاء</span></p>
-      <p class="text-slate-400">طلب للتو <strong class="text-amber-400">باك 2 أزواج</strong></p>
-      <span class="text-[10px] text-brand-400" id="popupTime">منذ 3 دقائق</span>
-    </div>
-  </div>
 
   <!-- HIGH-CONVERTING CONFIRMATION MODAL WITH WHATSAPP 1-CLICK INSTANT CONFIRMATION (CONFIRMATION & DELIVERY BOOSTER) -->
   <div id="thankYouModal" class="fixed inset-0 z-50 bg-dark-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
@@ -1342,7 +1215,7 @@
         });
       });
 
-      if (PROMO) { applyPromo(); } else { startHeaderTimer(14 * 60 + 32); }
+      if (PROMO) { applyPromo(); }
       // Meta: count taps on any "order" button once per visit (custom event, not used for optimization)
       let orderClickSent = false;
       document.addEventListener('click', (e) => {
@@ -1474,11 +1347,11 @@
 
     // Pack Selector
     // ===== Prices & Black Friday promo (config injected by the server) =====
-    const REGULAR_PRICES = { 1: 199, 2: 299, 3: 399 };
+    const REGULAR_PRICES = { 1: 199, 2: 249, 3: 329 };
     const PROMO = (window.MAGNE_PROMO && Date.parse(window.MAGNE_PROMO.endsAt) > Date.now()) ? window.MAGNE_PROMO : null;
     const PRICES = PROMO ? PROMO.prices : REGULAR_PRICES;
 
-    let selectedPackData = { count: 2, price: PRICES[2], title: "باك 2 أزواج (الأكثر طلباً)" };
+    let selectedPackData = { count: 2, price: PRICES[2], title: "باك 2 أزواج (زوجين)" };
 
     function selectPack(count) {
       selectedPackData.count = count;
@@ -1499,7 +1372,7 @@
       });
 
       if (count === 1) selectedPackData.title = "باك زوج واحد (للتجربة)";
-      if (count === 2) selectedPackData.title = "باك 2 أزواج (الأكثر طلباً)";
+      if (count === 2) selectedPackData.title = "باك 2 أزواج (زوجين)";
       if (count === 3) selectedPackData.title = "باك العائلة (3 أزواج)";
 
       document.getElementById("summaryPackTitle").textContent = selectedPackData.title;
@@ -1673,42 +1546,6 @@
       }, 1000);
     }
 
-    // Live Sales Notifications (Moroccan Cities)
-    const buyers = [
-      { name: "محمد من الدار البيضاء", pack: "باك 2 أزواج", time: "منذ 3 دقائق" },
-      { name: "فاطمة من فاس", pack: "باك 2 أزواج", time: "منذ دقيقتين" },
-      { name: "يوسف من طنجة", pack: "باك 1 زوج", time: "منذ 5 دقائق" },
-      { name: "سعيد من مراكش", pack: "باك 3 أزواج", time: "منذ دقيقة" },
-      { name: "خالد من الرباط", pack: "باك 2 أزواج", time: "منذ 4 دقائق" },
-      { name: "نادية من أكادير", pack: "باك 2 أزواج", time: "منذ 7 دقائق" },
-      { name: "حسن من وجدة", pack: "باك 1 زوج", time: "منذ 6 دقائق" }
-    ];
-
-    function startFakeSalesPopups() {
-      const popup = document.getElementById("salesPopup");
-      let idx = 0;
-
-      function showNext() {
-        const buyer = buyers[idx % buyers.length];
-        document.getElementById("popupName").textContent = buyer.name;
-        document.getElementById("popupTime").textContent = buyer.time;
-
-        popup.classList.remove("translate-y-24", "opacity-0");
-        popup.classList.add("translate-y-0", "opacity-100");
-
-        setTimeout(() => {
-          popup.classList.add("translate-y-24", "opacity-0");
-          popup.classList.remove("translate-y-0", "opacity-100");
-          idx++;
-        }, 4500);
-      }
-
-      setTimeout(() => {
-        showNext();
-        setInterval(showNext, 12000);
-      }, 3000);
-    }
-
     // FAQ Toggle
     function toggleFaq(num) {
       const ans = document.getElementById(`faq-ans-${num}`);
@@ -1807,24 +1644,17 @@
         return;
       }
 
-      // 7. Prevent accidental double-clicks on Submit button
+      // 7. Server-confirmed submit: the thank-you modal opens ONLY when the server
+      //    confirms the order was saved. On failure the visitor sees an error with
+      //    a WhatsApp fallback, and the failure is reported to /api/client-errors.
+      const errBox = document.getElementById("orderError");
+      if (errBox) errBox.classList.add("hidden");
       submitBtn.disabled = true;
       const originalBtnHtml = submitBtn.innerHTML;
-      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xl"></i><span>جاري تأكيد الطلب...</span>';
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xl"></i><span>جاري تسجيل الطلب...</span>';
 
-      // Save submission to prevent immediate duplicates
-      localStorage.setItem("magne_last_phone", phone);
-      localStorage.setItem("magne_last_time", now.toString());
-
-      // Populate Modal
-      document.getElementById("modalName").textContent = name;
-      document.getElementById("modalPhone").textContent = phone;
-      document.getElementById("modalAddress").textContent = address;
-      document.getElementById("modalPack").textContent = selectedPackData.title;
-      document.getElementById("modalTotal").textContent = `${selectedPackData.price} درهم (توصيل مجاني)`;
-
-      // WhatsApp 1-Click Confirmation Link Generator
-      const merchantWhatsApp = "212720991683"; // Merchant WhatsApp
+      // WhatsApp message (used for the confirmation modal and the error fallback)
+      const merchantWhatsApp = "212720991683";
       const waMsg = encodeURIComponent(
         `السلام عليكم، بغيت نأكد طلبيتي ديال فرشات MagneSteps:\n` +
         `👤 الاسم: ${name}\n` +
@@ -1834,13 +1664,7 @@
         `💵 الثمن: ${selectedPackData.price} درهم (الدفع عند الاستلام)\n` +
         `شكراً، المرجو شحن الطلب في أقرب وقت.`
       );
-      document.getElementById("whatsappConfirmBtn").href = `https://wa.me/${merchantWhatsApp}?text=${waMsg}`;
-
-      setTimeout(() => {
-        document.getElementById("thankYouModal").classList.remove("hidden");
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalBtnHtml;
-      }, 500);
+      const waLink = `https://wa.me/${merchantWhatsApp}?text=${waMsg}`;
 
       // Capture UTM & Ad tracking parameters from URL for Sanadokom ERP
       const urlParams = new URLSearchParams(window.location.search);
@@ -1851,22 +1675,22 @@
       const utmContent = urlParams.get('utm_content') || urlParams.get('ad_id');
       const utmTerm = urlParams.get('utm_term') || urlParams.get('adset_id');
 
-      // Meta deduplication: ONE event ID, shared by the browser pixel (Lead) and Sanadokom (server Lead)
-      const eventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+      // Meta deduplication: ONE event ID, shared by the browser pixel (Lead) and Sanadokom (server Lead).
+      // The same ID is reused when the visitor retries after an error, so a retry never creates a second order.
+      if (!window.__magnePendingEventId) {
+        window.__magnePendingEventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+      }
+      const eventId = window.__magnePendingEventId;
       const readCookie = (n) => { const m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : null; };
       const fbclid = urlParams.get('fbclid');
       const fbc = readCookie('_fbc') || (fbclid ? 'fb.1.' + Date.now() + '.' + fbclid : null);
       const fbp = readCookie('_fbp');
 
       const orderData = {
-        id: "CMD-" + Date.now().toString().slice(-6),
         name,
         phone,
         address,
-        pack: selectedPackData.title,
         packCount: selectedPackData.count,
-        price: selectedPackData.price,
-        status: "en_attente",
         utmSource: utmSource || "Landing Page",
         utmCampaign: utmCampaign || null,
         adSet: adSet || null,
@@ -1877,43 +1701,77 @@
         fbc: fbc,
         fbp: fbp,
         sourceUrl: location.href,
-        date: new Date().toLocaleDateString('fr-FR'),
-        time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
-        timestamp: new Date().toISOString()
+        qa: window.__magneQA === true
       };
 
-      // 1. Send order directly to backend API (Node server)
-      const apiUrl = window.location.protocol.startsWith('http') ? '/api/orders' : 'http://localhost:5500/api/orders';
-      try {
-        fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(orderData)
-        }).then(res => res.json()).then(data => {
-          console.log("Order saved on server:", data);
-          // Meta Pixel: Lead only for orders really saved by the server (fake/duplicate orders are not sent).
-          // Same eventID as the server-side Lead sent by Sanadokom -> Meta counts it once.
-          // Purchase is sent by Sanadokom (CAPI) on delivery only.
-          if (data && data.success && data.tracked && data.order && typeof fbq === "function") {
-            fbq('track', 'Lead', { value: data.order.price, currency: 'MAD' }, { eventID: eventId });
+      const showError = (message, code) => {
+        const t = document.getElementById("orderErrorText");
+        if (t && message) t.textContent = message;
+        const w = document.getElementById("orderErrorWhatsapp");
+        if (w) w.href = waLink;
+        if (errBox) { errBox.classList.remove("hidden"); errBox.scrollIntoView({ behavior: "smooth", block: "center" }); }
+        try {
+          const report = JSON.stringify({ eventId: eventId, code: code || "unknown", ts: new Date().toISOString(), url: location.pathname });
+          if (navigator.sendBeacon) navigator.sendBeacon('/api/client-errors', new Blob([report], { type: 'application/json' }));
+        } catch (err) {}
+      };
+
+      const controller = (typeof AbortController === "function") ? new AbortController() : null;
+      const timer = setTimeout(() => { if (controller) controller.abort(); }, 15000);
+
+      fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': eventId },
+        body: JSON.stringify(orderData),
+        signal: controller ? controller.signal : undefined
+      }).then(res => res.json().catch(() => ({})).then(data => ({ res, data })))
+        .then(({ res, data }) => {
+          if (res.ok && data && data.success) {
+            const savedPrice = (data.order && data.order.price) || selectedPackData.price;
+            document.getElementById("modalName").textContent = name;
+            document.getElementById("modalPhone").textContent = phone;
+            document.getElementById("modalAddress").textContent = address;
+            document.getElementById("modalPack").textContent = selectedPackData.title;
+            document.getElementById("modalTotal").textContent = `${savedPrice} درهم (توصيل مجاني)`;
+            document.getElementById("whatsappConfirmBtn").href = waLink;
+            document.getElementById("thankYouModal").classList.remove("hidden");
+            // Meta Pixel: Lead only for orders really saved by the server (fake/duplicate orders are not sent).
+            // Same eventID as the server-side Lead sent by Sanadokom -> Meta counts it once.
+            if (data.tracked && data.order && typeof fbq === "function") {
+              fbq('track', 'Lead', { value: data.order.price, currency: 'MAD' }, { eventID: eventId });
+            }
+            try {
+              localStorage.setItem("magne_last_phone", phone);
+              localStorage.setItem("magne_last_time", Date.now().toString());
+            } catch (err) {}
+            window.__magnePendingEventId = null;
+            return;
           }
-        }).catch(err => {
-          console.warn("API save warning (will fallback to localStorage):", err);
+          if (res.status === 400) {
+            showError("تأكد من المعلومات (الاسم، رقم الهاتف 06/07/05، والعنوان) وعاود المحاولة.", "validation");
+          } else if (res.status === 429) {
+            showError("بزاف ديال المحاولات. تسنى شوية ولا صيفط لينا الطلب فواتساب.", "rate_limited");
+          } else {
+            showError("وقع مشكل تقني. عاود المحاولة، ولا صيفط لينا الطلب فواتساب.", "http_" + res.status);
+          }
+        })
+        .catch(err => {
+          const timedOut = err && err.name === "AbortError";
+          showError(timedOut
+            ? "الاتصال بطيء بزاف. عاود المحاولة، ولا صيفط لينا الطلب فواتساب."
+            : "ما كاينش اتصال. عاود المحاولة، ولا صيفط لينا الطلب فواتساب.", timedOut ? "timeout" : "network");
+        })
+        .finally(() => {
+          clearTimeout(timer);
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
         });
-      } catch (e) {
-        console.error("Fetch error:", e);
-      }
-
-      // Customer data is no longer copied into the visitor's browser (privacy + no duplicates in admin)
-      try { localStorage.removeItem("magne_cod_orders"); } catch (err) {}
-
-      console.log("Verified Genuine Moroccan COD Order Saved:", orderData);
     }
 
     function closeModal() {
       document.getElementById("thankYouModal").classList.add("hidden");
       document.getElementById("codOrderForm").reset();
-      selectPack(2, 299);
+      selectPack(2);
     }
   </script>
 </body>

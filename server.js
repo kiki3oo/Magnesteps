@@ -21,8 +21,8 @@ const SANADOKOM_CONFIG = {
 // Les prix sont fixés ici, côté serveur : le navigateur ne décide jamais du prix
 const PACKS = {
   1: { title: 'باك زوج واحد (للتجربة)', price: 199 },
-  2: { title: 'باك 2 أزواج (الأكثر طلباً)', price: 299 },
-  3: { title: 'باك العائلة (3 أزواج)', price: 399 }
+  2: { title: 'باك 2 أزواج (الأكثر طلباً)', price: 249 },
+  3: { title: 'باك العائلة (3 أزواج)', price: 329 }
 };
 
 // ================= PROMO (Black Friday) =================
@@ -30,7 +30,8 @@ const PACKS = {
 // PROMO_END vide ou "off" = pas de promo. Format ISO, ex: 2026-12-02T23:59:59Z
 const PROMO = {
   name: process.env.PROMO_NAME || 'BLACK FRIDAY',
-  end: process.env.PROMO_END === undefined ? '2026-12-31T23:59:59Z' : process.env.PROMO_END,
+  // Opt-in only: without PROMO_ENABLED=true there is no promo, no countdown, no "regular" price.
+  end: process.env.PROMO_ENABLED === 'true' ? (process.env.PROMO_END || 'off') : 'off',
   prices: { 1: 199, 2: 249, 3: 329 }
 };
 function promoActive(now = Date.now()) {
@@ -77,6 +78,11 @@ if (!SANADOKOM_CONFIG.webhookSecret) {
   console.warn("[Sanadokom] SANADOKOM_WEBHOOK_SECRET absent : les commandes ne seront pas envoyees a l'ERP.");
 }
 
+// Structured one-line JSON logs (no name/phone/address)
+function logEvent(evt, fields) {
+  try { console.log(JSON.stringify({ ts: new Date().toISOString(), evt, ...fields })); } catch (e) {}
+}
+
 // ================= STOCKAGE =================
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 if (!fs.existsSync(ORDERS_FILE)) {
@@ -91,18 +97,51 @@ if (!fs.existsSync(ORDERS_FILE)) {
 }
 
 function getOrders() {
+  let raw;
   try {
-    return JSON.parse(fs.readFileSync(ORDERS_FILE, 'utf8') || '[]');
+    raw = fs.readFileSync(ORDERS_FILE, 'utf8');
   } catch (e) {
-    console.error('[Orders] Lecture impossible:', e.message);
+    if (e.code === 'ENOENT') return [];
+    throw e; // disk problem: fail loudly, never continue with an empty list
+  }
+  try {
+    const list = JSON.parse(raw || '[]');
+    if (!Array.isArray(list)) throw new Error('orders.json is not an array');
+    return list;
+  } catch (e) {
+    // Corrupt file: keep a copy so no order is ever lost, then start a fresh file
+    const backup = ORDERS_FILE.replace(/\.json$/, '') + '.corrupt-' + Date.now() + '.json';
+    fs.copyFileSync(ORDERS_FILE, backup);
+    console.error(`[ALERTE] orders.json illisible (${e.message}). Copie de securite: ${backup}`);
+    fs.writeFileSync(ORDERS_FILE, '[]');
     return [];
   }
 }
 
 function saveOrders(orders) {
   const tmp = ORDERS_FILE + '.tmp';
-  fs.writeFileSync(tmp, JSON.stringify(orders, null, 2), 'utf8');
+  const fd = fs.openSync(tmp, 'w');
+  try {
+    fs.writeSync(fd, JSON.stringify(orders, null, 2), null, 'utf8');
+    fs.fsyncSync(fd);
+  } finally {
+    fs.closeSync(fd);
+  }
   fs.renameSync(tmp, ORDERS_FILE);
+}
+
+// True only if the order id is really on disk (read back after the write)
+function isPersisted(orderId) {
+  try { return getOrders().some(o => o.id === orderId); } catch (e) { return false; }
+}
+
+// Is DATA_DIR a mounted volume (survives redeploys) ?
+function dataDirIsMount() {
+  try {
+    const target = path.resolve(DATA_DIR);
+    return fs.readFileSync('/proc/self/mountinfo', 'utf8').split('\n')
+      .some(line => (line.split(' ')[4] || '') === target);
+  } catch (e) { return null; }
 }
 
 function getBlocklist() {
@@ -138,11 +177,11 @@ function fraudReason(order, orders) {
   const bl = getBlocklist();
   if (isBlocked(order, bl)) return 'blocked';
   const since = Date.now() - 24 * 60 * 60 * 1000;
-  const recent = orders.filter(o => o.timestamp && Date.parse(o.timestamp) > since);
+  const recent = orders.filter(o => !o.isTest && o.suspectReason !== 'blocked' && o.timestamp && Date.parse(o.timestamp) > since);
   const phone = normPhone(order.phone);
   if (recent.filter(o => normPhone(o.phone) === phone).length >= MAX_ORDERS_PER_PHONE_24H) return 'duplicate-phone';
   if (order.deviceId && recent.filter(o => o.deviceId === order.deviceId).length >= MAX_ORDERS_PER_DEVICE_24H) return 'device-limit';
-  if (recent.filter(o => o.ip === order.ip).length >= MAX_ORDERS_PER_IP_24H) return 'ip-limit';
+  if (order.ip && recent.filter(o => o.ip === order.ip).length >= MAX_ORDERS_PER_IP_24H) return 'ip-limit';
   return null;
 }
 
@@ -187,8 +226,10 @@ function rateLimited(ip) {
   hits.push(now);
   rateBuckets.set(ip, hits);
   if (rateBuckets.size > 5000) rateBuckets.clear();
-  return hits.length > 5;
+  return hits.length > PUBLIC_POSTS_PER_10MIN;
 }
+// Moroccan mobile networks put many customers behind one IP: keep this generous.
+const PUBLIC_POSTS_PER_10MIN = Number(process.env.PUBLIC_POSTS_PER_10MIN) || 30;
 
 // Limite login admin : 10 essais ratés par IP toutes les 15 minutes
 const loginFails = new Map();
@@ -307,11 +348,63 @@ function buildPublicOrder(input, ip, userAgent) {
 }
 
 // ================= ERP SANADOKOM =================
-function forwardToSanadokom(order) {
-  try {
-    if (!SANADOKOM_CONFIG.webhookSecret || !SANADOKOM_CONFIG.webhookUrl) return;
-    const url = new URL(SANADOKOM_CONFIG.webhookUrl);
+// ---------------------------------------------------------------------------
+// Sanadokom sync = persistent queue stored on each order (survives restarts).
+// Status flow: queued -> sending -> sent
+//                                 -> retry_wait  (request surely NOT received: retried later)
+//                                 -> uncertain   (timeout / 5xx / reset: may have been received,
+//                                                 NEVER auto-resent, to avoid duplicates)
+//                                 -> rejected    (4xx: payload refused, needs a human)
+// Orders found in "sending" at startup become "uncertain" (the server died mid-request).
+// ---------------------------------------------------------------------------
+const SYNC_MAX_ATTEMPTS = 48;                 // safe retries for ~1 day
+const SYNC_BACKOFF_S = [30, 60, 120, 300, 600, 1800];
+const SAFE_NET_ERRORS = new Set(['ECONNREFUSED', 'ENOTFOUND', 'EAI_AGAIN', 'EHOSTUNREACH', 'ENETUNREACH']);
+const inFlight = new Set();
 
+function updateOrder(orderId, patch) {
+  const orders = getOrders();
+  const o = orders.find(x => x.id === orderId);
+  if (!o) return null;
+  Object.assign(o, patch);
+  saveOrders(orders);
+  return o;
+}
+
+function syncAlert(order, status, reason) {
+  console.error(`[ALERTE] Commande ${order.id} -> Sanadokom ${status} (${reason}). Verifier dans Sanadokom avant toute ressaisie.`);
+}
+
+function forwardToSanadokom(order) {
+  if (inFlight.has(order.id)) return;
+  if (!SANADOKOM_CONFIG.webhookSecret || !SANADOKOM_CONFIG.webhookUrl) {
+    updateOrder(order.id, { sanadokomStatus: 'not_configured', sanadokomAt: new Date().toISOString() });
+    logEvent('sanadokom_sync', { orderId: order.id, status: 'not_configured' });
+    return;
+  }
+  const attempt = (Number(order.sanadokomAttempts) || 0) + 1;
+  // Mark "sending" on disk BEFORE the request: if the process dies now, startup recovery
+  // sees "sending" and marks it "uncertain" instead of sending it twice.
+  updateOrder(order.id, { sanadokomStatus: 'sending', sanadokomAttempts: attempt, sanadokomAt: new Date().toISOString() });
+  inFlight.add(order.id);
+
+  let settled = false;
+  const finish = (status, detail, extra = {}) => {
+    if (settled) return;
+    settled = true;
+    inFlight.delete(order.id);
+    updateOrder(order.id, { sanadokomStatus: status, sanadokomDetail: detail || null, sanadokomAt: new Date().toISOString(), ...extra });
+    logEvent('sanadokom_sync', { orderId: order.id, status, detail, attempt });
+    if (status === 'uncertain' || status === 'rejected' || status === 'failed') syncAlert(order, status, detail);
+  };
+  const safeRetry = (detail) => {
+    if (attempt >= SYNC_MAX_ATTEMPTS) return finish('failed', detail);
+    const wait = SYNC_BACKOFF_S[Math.min(attempt - 1, SYNC_BACKOFF_S.length - 1)];
+    finish('retry_wait', detail, { sanadokomNextAt: new Date(Date.now() + wait * 1000).toISOString() });
+  };
+
+  try {
+    const url = new URL(SANADOKOM_CONFIG.webhookUrl);
     let quantity = Number(order.packCount) || 0;
     if (!quantity) {
       quantity = 1;
@@ -319,14 +412,13 @@ function forwardToSanadokom(order) {
       else if (order.pack && (order.pack.includes('3') || order.pack.includes('ثلاثة'))) quantity = 3;
     }
     const total = Number(order.price) || 199;
-
     const payload = JSON.stringify({
       webhookSecret: SANADOKOM_CONFIG.webhookSecret,
       customerName: order.name,
       customerPhone: order.phone,
       customerCity: order.city || order.address || 'Maroc',
       customerAddress: order.address || '',
-      customerNote: `Pack: ${order.pack || 'Standard'} • CMD: ${order.id}`,
+      customerNote: `${order.suspectReason ? '⚠️ A VERIFIER (' + order.suspectReason + ') • ' : ''}Pack: ${order.pack || 'Standard'} • CMD: ${order.id}`,
       totalAmount: total,
       items: [{
         sku: 'MAGNE-STEPS-01',
@@ -340,34 +432,63 @@ function forwardToSanadokom(order) {
       adSet: order.adSet || null,
       utmContent: order.utmContent || null,
       utmTerm: order.utmTerm || null,
-      // Meta Conversions API (Lead dedup with the browser pixel + matching)
-      eventId: order.eventId || null,
+      // Meta Conversions API (Lead dedup with the browser pixel + matching).
+      // Suspect orders carry no eventId so they are not reported as Leads.
+      eventId: order.suspectReason ? null : (order.eventId || null),
       fbc: order.fbc || null,
       fbp: order.fbp || null,
       sourceUrl: order.sourceUrl || null,
       clientIpAddress: order.ip || null,
       clientUserAgent: order.userAgent || null
     });
-
     const isHttps = url.protocol === 'https:';
     const req = (isHttps ? https : http).request({
       hostname: url.hostname,
       port: url.port || (isHttps ? 443 : 80),
       path: url.pathname + url.search,
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(payload) },
-      timeout: 8000
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(payload),
+        'Idempotency-Key': order.id
+      },
+      timeout: 10000
     }, (res) => {
       res.resume();
-      console.log(`[Sanadokom Sync] Order ${order.id} -> HTTP ${res.statusCode}`);
+      const c = res.statusCode;
+      if (c >= 200 && c < 300) finish('sent', 'HTTP ' + c);
+      else if (c === 429 || c === 503) safeRetry('HTTP ' + c);       // explicitly not processed
+      else if (c >= 400 && c < 500) finish('rejected', 'HTTP ' + c);
+      else finish('uncertain', 'HTTP ' + c);                            // 5xx: may have been created
     });
-    req.on('error', err => console.warn(`[Sanadokom Sync Error] Order ${order.id}:`, err.message));
-    req.on('timeout', () => { req.destroy(); console.warn(`[Sanadokom Sync Timeout] Order ${order.id}`); });
+    req.on('error', err => SAFE_NET_ERRORS.has(err.code) ? safeRetry(err.code) : finish('uncertain', err.code || err.message));
+    req.on('timeout', () => { req.destroy(new Error('timeout')); finish('uncertain', 'timeout'); });
     req.write(payload);
     req.end();
   } catch (err) {
-    console.error('[Sanadokom Forward Exception]:', err.message);
+    finish('uncertain', err.message);
   }
+}
+
+// Startup + every minute: resend only what surely never reached Sanadokom.
+function recoverSanadokomQueue(isStartup) {
+  let orders;
+  try { orders = getOrders(); } catch (e) { return console.error('[Sanadokom] file read error:', e.message); }
+  const now = Date.now();
+  if (isStartup) {
+    const stuck = orders.filter(o => o.sanadokomStatus === 'sending' && !inFlight.has(o.id));
+    stuck.forEach(o => {
+      updateOrder(o.id, { sanadokomStatus: 'uncertain', sanadokomDetail: 'server restarted during send' });
+      syncAlert(o, 'uncertain', 'server restarted during send');
+    });
+  }
+  const due = orders.filter(o => !o.isTest && !inFlight.has(o.id) && (
+    o.sanadokomStatus === 'queued' ||
+    (o.sanadokomStatus === 'retry_wait' && (!o.sanadokomNextAt || Date.parse(o.sanadokomNextAt) <= now)) ||
+    (o.sanadokomStatus === 'not_configured' && SANADOKOM_CONFIG.webhookSecret)
+  ));
+  due.forEach(o => forwardToSanadokom(o));
+  if (due.length) logEvent('sanadokom_recovery', { resent: due.length, startup: Boolean(isStartup) });
 }
 
 // ================= FICHIERS PUBLICS =================
@@ -439,35 +560,79 @@ const server = http.createServer((req, res) => {
           if (idx !== -1) {
             orders[idx] = { ...orders[idx], ...order };
           } else {
+            order.sanadokomStatus = 'queued';
             orders.unshift(order);
-            forwardToSanadokom(order);
           }
           saveOrders(orders);
+          if (idx === -1) forwardToSanadokom(order);
           return sendJson(res, 201, { success: true, order });
         }
 
         // Public : formulaire du site
-        if (input.website || input.b_extra_hp) return sendJson(res, 201, { success: true }); // honeypot (bots)
+        if (input.website || input.b_extra_hp) { // honeypot (bots): logged, not saved
+          logEvent('order', { outcome: 'honeypot' });
+          return sendJson(res, 201, { success: true });
+        }
         if (rateLimited(ip)) return sendJson(res, 429, { success: false, error: 'Trop de commandes, reessayez plus tard' });
 
+        const startedAt = Date.now();
         const built = buildPublicOrder(input, ip, req.headers['user-agent']);
-        if (built.error) return sendJson(res, 400, { success: false, error: built.error });
+        if (built.error) {
+          logEvent('order', { outcome: 'invalid', reason: built.error, utmContent: cleanText(input.utmContent, 100) || null });
+          return sendJson(res, 400, { success: false, error: built.error });
+        }
         const order = built.order;
 
-        // Fake orders : on repond "succes" sans enregistrer, pour ne pas alerter le fraudeur
-        const reason = fraudReason(order, orders);
-        if (reason) {
-          console.log(`[Anti-fraude] Commande ignoree (${reason}) ip=${ip} device=${order.deviceId || '-'}`);
-          return sendJson(res, 201, { success: true, order: { id: order.id, price: order.price, pack: order.pack } });
+        if (order.eventId) {
+          const existing = orders.find(o => o.eventId === order.eventId);
+          if (existing) {
+            logEvent('order', { outcome: 'idempotent_replay', orderId: existing.id });
+            return sendJson(res, 201, { success: true, tracked: Boolean(existing.tracked), order: { id: existing.id, price: existing.price, pack: existing.pack, packCount: existing.packCount } });
+          }
         }
 
+        // QA order (?qa=1): stored as a test, never sent to Sanadokom, never reported to Meta
+        if (input.qa === true) {
+          order.isTest = true;
+          order.status = 'annule';
+          order.sanadokomStatus = 'skipped_test';
+          orders.unshift(order);
+          saveOrders(orders);
+          const ok = isPersisted(order.id);
+          logEvent('order', { outcome: ok ? 'qa_saved' : 'qa_not_persisted', orderId: order.id, price: order.price });
+          if (!ok) return sendJson(res, 500, { success: false, error: 'Erreur serveur' });
+          return sendJson(res, 201, { success: true, tracked: false, qa: true, persisted: true, order: { id: order.id, price: order.price, pack: order.pack, packCount: order.packCount } });
+        }
+
+        // Anti-fraud never drops an order silently. Blocked (admin blocklist) orders are kept for
+        // audit as cancelled and not forwarded; other suspicious orders are saved and forwarded
+        // with a "verify" note, but are not reported to Meta as Leads.
+        const reason = fraudReason(order, orders);
+        if (reason === 'blocked') {
+          order.status = 'annule';
+          order.suspectReason = 'blocked';
+          order.sanadokomStatus = 'skipped_blocked';
+          orders.unshift(order);
+          saveOrders(orders);
+          logEvent('order', { outcome: 'blocked_kept', orderId: order.id });
+          return sendJson(res, 201, { success: true, tracked: false, order: { id: order.id, price: order.price, pack: order.pack } });
+        }
+        if (reason) order.suspectReason = reason;
+
+        order.tracked = !reason;
+        order.sanadokomStatus = 'queued';
         orders.unshift(order);
         saveOrders(orders);
+        if (!isPersisted(order.id)) {
+          logEvent('order', { outcome: 'not_persisted', orderId: order.id });
+          return sendJson(res, 500, { success: false, error: 'Erreur serveur' });
+        }
         forwardToSanadokom(order);
-        console.log(`[Order Saved] ${order.id} - ${order.price} DH`);
+        console.log(`[Order Saved] ${order.id} - ${order.price} DH${reason ? ' (a verifier: ' + reason + ')' : ''}`);
+        logEvent('order', { outcome: reason ? 'saved_suspect' : 'saved', reason: reason || null, orderId: order.id, packCount: order.packCount, price: order.price, utmCampaign: order.utmCampaign, utmContent: order.utmContent, ms: Date.now() - startedAt });
         // On ne renvoie au navigateur que le strict minimum
         // tracked = commande reellement enregistree -> le navigateur peut envoyer "Purchase" au pixel
-        return sendJson(res, 201, { success: true, tracked: true, order: { id: order.id, price: order.price, pack: order.pack, packCount: order.packCount } });
+        return sendJson(res, 201, { success: true, tracked: order.tracked, persisted: true, order: { id: order.id, price: order.price, pack: order.pack, packCount: order.packCount } });
       });
     }
 
@@ -499,6 +664,40 @@ const server = http.createServer((req, res) => {
     }
 
     return sendJson(res, 405, { error: 'Methode non autorisee' });
+  }
+
+  // ================= HEALTH (public, no PII, no sales figures) =================
+  if (pathname === '/api/health' && req.method === 'GET') {
+    let writable = false;
+    try { fs.accessSync(DATA_DIR, fs.constants.W_OK); writable = true; } catch (e) {}
+    let readable = false;
+    try { getOrders(); readable = true; } catch (e) {}
+    return sendJson(res, 200, {
+      ok: writable && readable,
+      dataDirWritable: writable,
+      ordersFileReadable: readable,
+      dataDirIsVolume: dataDirIsMount(),
+      sanadokomConfigured: Boolean(SANADOKOM_CONFIG.webhookSecret && SANADOKOM_CONFIG.webhookUrl),
+      adminEnabled: ADMIN_ENABLED,
+      promoActive: promoActive(),
+      prices: { 1: currentPrice(1), 2: currentPrice(2), 3: currentPrice(3) },
+      build: 'liquidation-prelaunch-2'
+    });
+  }
+
+  // ================= CLIENT ERRORS (public, write-only) =================
+  if (pathname === '/api/client-errors') {
+    if (req.method !== 'POST') return sendJson(res, 405, { error: 'Methode non autorisee' });
+    const ip = clientIp(req);
+    if (rateLimited('err:' + ip)) return sendJson(res, 429, { success: false });
+    return readBody(req, res, (input) => {
+      logEvent('client_error', {
+        code: cleanText(input.code, 40) || 'unknown',
+        eventId: cleanText(input.eventId, 60) || null,
+        path: cleanText(input.url, 100) || null
+      });
+      return sendJson(res, 202, { success: true });
+    });
   }
 
   // ================= BLOCKLIST (admin) =================
@@ -585,6 +784,9 @@ const server = http.createServer((req, res) => {
     fs.createReadStream(filePath).pipe(res);
   });
 });
+
+recoverSanadokomQueue(true);
+setInterval(() => recoverSanadokomQueue(false), 60 * 1000).unref();
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`MagneSteps Server running on http://localhost:${PORT}`);
