@@ -11,8 +11,9 @@
     n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2657670258031279');
-    fbq('track', 'PageView');
+    // QA mode (?qa=1): no Meta Pixel at all, so internal tests never reach ad data
+    if (/[?&]qa=1(&|$)/.test(location.search)) { window.__magneQA = true; window.fbq = function(){}; }
+    else { fbq('init', '2657670258031279'); fbq('track', 'PageView'); }
   </script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2657670258031279&ev=PageView&noscript=1" alt=""></noscript>
   <script>window.MAGNE_PROMO = null;</script>
@@ -243,7 +244,7 @@
             </li>
             <li class="flex items-center gap-2.5">
               <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0 text-xs"><i class="fa-solid fa-check"></i></span>
-              <span><strong>تهوية مضادة للتعرق والرائحة</strong> لجميع أنواع الأحذية</span>
+              <span><strong>ثقوب تهوية</strong> لجميع أنواع الأحذية</span>
             </li>
           </ul>
 
@@ -343,7 +344,7 @@
           <!-- Pack 2 (Best Seller - Amber / Gold highlighted) -->
           <div onclick="selectPack(2)" id="packCard-2" class="cursor-pointer relative p-4 rounded-2xl border-2 border-amber-500 bg-amber-50/70 shadow-md transition duration-200">
             <div class="absolute -top-3 left-4 bg-gradient-to-r from-amber-500 to-amber-600 text-dark-950 text-[10px] font-black px-3 py-0.5 rounded-full shadow">
-              🔥 الأكثر طلباً (الأفضل قيمة)
+              ⭐ العرض الرئيسي
             </div>
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
@@ -475,7 +476,7 @@
             <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 mt-4">
               <div class="flex justify-between text-xs text-slate-600 mb-1.5">
                 <span>المنتج:</span>
-                <span class="font-bold text-slate-800" id="summaryPackTitle">باك 2 أزواج (الأكثر طلباً)</span>
+                <span class="font-bold text-slate-800" id="summaryPackTitle">باك 2 أزواج (زوجين)</span>
               </div>
               <div class="flex justify-between text-xs text-slate-600 mb-1.5">
                 <span>مصاريف الشحن والتوصيل:</span>
@@ -553,7 +554,7 @@
         <div class="w-12 h-12 rounded-full bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl mb-2">
           <i class="fa-solid fa-headset"></i>
         </div>
-        <h4 class="font-bold text-white text-sm">خدمة زبناء هاتفية 7/7</h4>
+        <h4 class="font-bold text-white text-sm">خدمة الزبناء بالهاتف وواتساب</h4>
         <p class="text-xs text-slate-400 mt-0.5">متابعة دقيقة حتى تستلم طلبك</p>
       </div>
 
@@ -694,7 +695,7 @@
             <div class="p-5 flex-1 flex flex-col justify-between">
               <h4 class="text-base font-bold text-white mb-2">الفرشات الأصلية MagneSteps</h4>
               <p class="text-slate-400 text-xs leading-relaxed">
-                صحة رجليك كتأثر على نهارك ومزاجك كامل. مع MagneSteps الأصلية غاترجع تمارس نشاطك، خدمتك وخرجاتك بخفة وراحة تامة.
+                MagneSteps فرشة ديال الراحة فالصباط، كتستعملها فالخدمة والخرجات والمشي اليومي.
               </p>
             </div>
           </div>
@@ -773,7 +774,7 @@
             </li>
             <li class="flex items-start gap-2.5">
               <i class="fa-solid fa-circle-check text-brand-600 mt-0.5 flex-shrink-0"></i>
-              <span>راحة وخفة كأنك كتمشي فوق السحاب طيلة 10 ساعات متواصلة</span>
+              <span>فرشة مريحة أكثر من الفرشة العادية ديال الصباط</span>
             </li>
             <li class="flex items-start gap-2.5">
               <i class="fa-solid fa-circle-check text-brand-600 mt-0.5 flex-shrink-0"></i>
@@ -835,9 +836,9 @@
           <div class="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-600 flex items-center justify-center text-2xl mb-4">
             <i class="fa-solid fa-shield-virus"></i>
           </div>
-          <h4 class="text-base font-black text-slate-900 mb-2">طبقة الفضة المضادة للبكتيريا</h4>
+          <h4 class="text-base font-black text-slate-900 mb-2">ثقوب التهوية</h4>
           <p class="text-slate-600 text-xs leading-relaxed">
-            نسيج مشبّع بأيونات الفضة (Antimicrobial Silver) كيعاون يحد من الرائحة الكريهة ويحافظ على انتعاش قدميك.
+            الفرشة فيها ثقوب كتخلي الهوا يدوز تحت الرجل.
           </p>
         </div>
 
@@ -1084,7 +1085,7 @@
             <i id="faq-icon-4" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
           </h4>
           <p id="faq-ans-4" class="text-xs text-slate-600 mt-2.5 leading-relaxed hidden">
-            نعم بطبيعة الحال، عندك ضمان استبدال مجاني في حالة وجود أي عيب أو مشكل بالمنتج. خدمة الزبناء ديالنا رهن إشارتكم 7/7.
+            نعم بطبيعة الحال، عندك ضمان استبدال مجاني في حالة وجود أي عيب أو مشكل بالمنتج. خدمة الزبناء ديالنا رهن إشارتكم عبر الهاتف وواتساب.
           </p>
         </div>
 
@@ -1094,7 +1095,7 @@
             <i id="faq-icon-5" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
           </h4>
           <p id="faq-ans-5" class="text-xs text-slate-600 mt-2.5 leading-relaxed hidden">
-            إيه، هادو هوما أكثر الناس اللي كيشريوها: الأساتذة، البائعين، الخدامة فالورشات... الدعامة ديال تقوسة القدم ونقاط التدليك كيخففو العيا ديال الوقوف الطويل. ملاحظة: MagneSteps فرشة ديال الراحة، ماشي علاج. إلا عندك مشكل صحي فرجليك، الأحسن تستشير الطبيب ديالك.
+            إيه، تصممات للراحة فالصباط للي كيبقاو واقفين بزاف: الأساتذة، البائعين، الخدامة فالورشات... ملاحظة: MagneSteps فرشة ديال الراحة، ماشي علاج. إلا عندك مشكل صحي فرجليك، الأحسن تستشير الطبيب ديالك.
           </p>
         </div>
 
@@ -1104,7 +1105,7 @@
             <i id="faq-icon-6" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
           </h4>
           <p id="faq-ans-6" class="text-xs text-slate-600 mt-2.5 leading-relaxed hidden">
-            لا نهائياً! الفرشات مجهزة بنسيج مشبع بأيونات الفضة المضادة للبكتيريا، مع أكثر من 250 مسام تهوية هوائي كتحافظ على جفاف وبرودة القدمين وكتحد من الروائح طيلة اليوم.
+            الفرشة فيها ثقوب تهوية كتخلي الهوا يدوز تحت الرجل.
           </p>
         </div>
 
@@ -1114,7 +1115,7 @@
             <i id="faq-icon-7" class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform"></i>
           </h4>
           <p id="faq-ans-7" class="text-xs text-slate-600 mt-2.5 leading-relaxed hidden">
-            نعم! هادا من أكثر الاستعمالات لي كيطلبوها زبنائنا فالمغرب. كتعوض الفرشاة القاصحة ديال صباط السيكوريتي وكتخفف عليك ثقل الحديد وقساوة الأرضية أثناء ساعات العمل الطويلة.
+            نعم. كتقصها على قد صباط السيكوريتي وكتحطها بلاصة الفرشة القاصحة باش يولي الصباط مريح أكثر.
           </p>
         </div>
       </div>
@@ -1350,7 +1351,7 @@
     const PROMO = (window.MAGNE_PROMO && Date.parse(window.MAGNE_PROMO.endsAt) > Date.now()) ? window.MAGNE_PROMO : null;
     const PRICES = PROMO ? PROMO.prices : REGULAR_PRICES;
 
-    let selectedPackData = { count: 2, price: PRICES[2], title: "باك 2 أزواج (الأكثر طلباً)" };
+    let selectedPackData = { count: 2, price: PRICES[2], title: "باك 2 أزواج (زوجين)" };
 
     function selectPack(count) {
       selectedPackData.count = count;
@@ -1371,7 +1372,7 @@
       });
 
       if (count === 1) selectedPackData.title = "باك زوج واحد (للتجربة)";
-      if (count === 2) selectedPackData.title = "باك 2 أزواج (الأكثر طلباً)";
+      if (count === 2) selectedPackData.title = "باك 2 أزواج (زوجين)";
       if (count === 3) selectedPackData.title = "باك العائلة (3 أزواج)";
 
       document.getElementById("summaryPackTitle").textContent = selectedPackData.title;
@@ -1699,7 +1700,8 @@
         eventId: eventId,
         fbc: fbc,
         fbp: fbp,
-        sourceUrl: location.href
+        sourceUrl: location.href,
+        qa: window.__magneQA === true
       };
 
       const showError = (message, code) => {
