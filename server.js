@@ -21,7 +21,7 @@ const SANADOKOM_CONFIG = {
 // Les prix sont fixés ici, côté serveur : le navigateur ne décide jamais du prix
 const PACKS = {
   1: { title: 'باك زوج واحد (للتجربة)', price: 199 },
-  2: { title: 'باك 2 أزواج (الأكثر طلباً)', price: 249 },
+  2: { title: 'باك 2 أزواج (زوجين)', price: 249 },
   3: { title: 'باك العائلة (3 أزواج)', price: 329 }
 };
 
